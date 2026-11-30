@@ -33,7 +33,7 @@ Code staat nooit inline in Markdown. Altijd een bronbestand met een region.
 3. Pagina (pad relatief aan de pagina), binnen een codeblok met de juiste taal:
    `{{#include ../../../voorbeelden/<reeks>/<project>/src/main/kotlin/…/Bestand.kt:greeting}}`
 4. Deck (pad relatief aan het deck, niet `@/`): `<<< ../../voorbeelden/<reeks>/<project>/…/Bestand.kt#greeting kotlin`
-   Nieuw deck? Maak `slides/<reeks>/<naam>.md` en kopieer de regel in de taak `decks` in `mise.toml` (pas naam, `--base` en `--out` aan).
+   Nieuw deck? Maak `slides/<reeks>/<naam>.md` met `routerMode: hash` in de headmatter, en kopieer de regel in de taak `decks` in `mise.toml` (pas naam, `--base` en `--out` aan). Zet het deck op `src/presentaties/index.md` en embed het op de pagina over het onderwerp: `<div class="deck-embed"><iframe src="../../slides/<reeks>/<naam>/index.html" title="…" loading="lazy" allowfullscreen></iframe></div>` (pad relatief aan de pagina).
 5. `mise run compile` (moet slagen), `mise run check-includes`, `mise run build`.
 6. Controleer in `book/<pagina>.html` en `book/slides/…` dat alleen het fragment staat: geen `#region`-regels, geen leeg blok.
 

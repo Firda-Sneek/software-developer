@@ -1,6 +1,8 @@
 ---
 theme: default
 title: Voorbeelddeck
+# Hash-routes (#/2): werken op GitHub Pages zonder server-fallback en in een iframe.
+routerMode: hash
 ---
 
 # Voorbeelddeck

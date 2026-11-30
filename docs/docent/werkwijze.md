@@ -116,7 +116,7 @@ De unittests van het script draai je met `mise run test-scripts`.
 2. Maak de map `src/reeksen/<reeks>/` met een `index.md` en de pagina's. Zet ze met de hand in `src/SUMMARY.md`. Ontbreekt een bestand, dan maakt mdBook het bij de build (`create-missing = true`; `mise run paginas`).
 3. Maak (of breid uit) het voorbeeldproject onder `voorbeelden/<reeks>/<project>/` en zet `#region`-markers om de stukjes die je laat zien. `mise run compile` moet blijven slagen.
 4. Verwijs in de pagina met `{{#include …:naam}}` en in het deck met `<<< …#naam taal`. Zelfde region, geen kopie.
-5. Deck nodig? Zet het in `slides/<reeks>/<naam>.md`, voeg een regel toe in de taak `decks` in `mise.toml` (kopieer de bestaande en pas naam en mappen aan) en link ernaar vanaf de reekspagina.
+5. Deck nodig? Zet het in `slides/<reeks>/<naam>.md` met `routerMode: hash` in de headmatter, en voeg een regel toe in de taak `decks` in `mise.toml` (kopieer de bestaande en pas naam en mappen aan). Zet het deck op `src/presentaties/index.md` en embed het op de pagina over het onderwerp met `<div class="deck-embed"><iframe src="…/slides/<reeks>/<naam>/index.html" title="…"></iframe></div>` (pad relatief aan de pagina).
 6. Draai `mise run build`. Kijk in `book/` en `book/slides/` of het fragment klopt, zonder markerregels en zonder lege blokken.
 7. Commit met `Refs #n` en `Signed-off-by`, open een PR en vraag review.
 
