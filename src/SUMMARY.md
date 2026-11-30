@@ -15,9 +15,9 @@
 - [Voorbeeldreeks](reeksen/voorbeeld/index.md)
   - [Voorbeeldhandout](reeksen/voorbeeld/handout-voorbeeld.md)
 
-# Projectdocumentatie
+---
 
-- [Overzicht](projectdocumentatie/index.md)
+- [Projectdocumentatie](projectdocumentatie/index.md)
   - [Projectplan](projectdocumentatie/projectplan.md)
   - [Functioneel ontwerp](projectdocumentatie/functioneel-ontwerp.md)
   - [Technisch ontwerp](projectdocumentatie/technisch-ontwerp.md)

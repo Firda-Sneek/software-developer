@@ -118,6 +118,7 @@ Beschrijf waar er getest wordt, zodat een test te herhalen is:
 - de testdata, bijvoorbeeld een testaccount en voorbeeldtaken;
 - lokaal of op een testserver.
 
+> [!NOTE]
 > **Voorbeeld**
 >
 > De functionele tests worden uitgevoerd op een laptop met Windows 11 in Chrome en Firefox (laatste versie), lokaal met PHP 8.3 en MySQL 8.

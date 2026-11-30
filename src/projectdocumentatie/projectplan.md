@@ -7,7 +7,7 @@ De kopjes in dit document zijn de kopjes die horen in het projectplan.
 Die zijn dus één op één over te nemen.
 De begeleidende tekst is de uitleg wat er in jouw document moet komen te staan in dat kopje.
 
-![Een hand legt gekleurde planningskaarten, zoals User Journey, Persona en Landing Page, in rijen op een witte tafel, naast een notitieboek en markeerstiften.](project-management.jpg)
+![Een hand legt gekleurde planningskaarten, zoals User Journey, Persona en Landing Page, in rijen op een witte tafel, naast een notitieboek en markeerstiften.](../assets/project-management.jpg)
 
 *Een project plannen*
 
@@ -117,6 +117,7 @@ Randvoorwaarden zijn zaken die je nodig hebt van je opdrachtgever om de opdracht
 Benoem deze randvoorwaarden hier.
 Zorg ervoor dat de opdrachtgever **aantoonbaar** van deze lijst op de hoogte is gesteld.
 
+> [!NOTE]
 > **Voorbeeld**
 >
 > Voorbeelden van randvoorwaarden kunnen zijn:
