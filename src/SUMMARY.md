@@ -18,6 +18,15 @@
 # Projectdocumentatie
 
 - [Overzicht](projectdocumentatie/index.md)
+  - [Projectplan](projectdocumentatie/projectplan.md)
+  - [Functioneel ontwerp](projectdocumentatie/functioneel-ontwerp.md)
+  - [Technisch ontwerp](projectdocumentatie/technisch-ontwerp.md)
+  - [Testplan](projectdocumentatie/testplan.md)
+  - [Testcases](projectdocumentatie/testcases.md)
+  - [Testrapport](projectdocumentatie/testrapport.md)
+  - [Acceptatie testcases](projectdocumentatie/acceptatietestcases.md)
+  - [Acceptatie testrapport](projectdocumentatie/acceptatietestrapport.md)
+  - [Reflectieverslag](projectdocumentatie/reflectieverslag.md)
 
 # Projectopdrachten
 
