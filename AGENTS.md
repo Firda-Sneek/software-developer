@@ -73,7 +73,10 @@ Include nooit een heel bestand uit `voorbeelden/`. Details, voorbeelden en foutm
 
 ## Pull requests
 
-- Branch vanaf `main`.
+- Elke wijziging hoort bij een issue. Geen issue? Maak er een.
+- Branch vanaf `main`, genoemd naar het issue: `<issuenummer>-korte-omschrijving` (kleine letters, cijfers, streepjes). Maak hem met `gh issue develop <n> --checkout` (eventueel met `--name <n>-omschrijving`).
 - Commits: `Refs #n` (nooit `Closes` of `Fixes`), en altijd `Signed-off-by` (`git commit -s`).
+- PR-beschrijving: `Closes #n`, zodat GitHub het issue sluit zodra de PR in `main` is gemerged.
+- De check `PR-regels / Branchnaam en Closes` (`.github/workflows/pr-regels.yml`) faalt als de branchnaam of de `Closes #n` niet klopt. Branches van Dependabot zijn uitgezonderd.
 - GitHub-werk van Grok Bot loopt via het account **Imbotz**, zodat Sven als controleur kan goedkeuren.
 - Review en merge door Sven of een docent (verplichte review door het team Docenten). Nooit zelf mergen.

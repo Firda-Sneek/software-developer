@@ -20,7 +20,10 @@ Het staat bewust **niet** op de studentensite: het ligt buiten `src/` en staat n
 ## 2. Hoe we werken
 
 - Werk op een branch en open een PR. De review door het team Docenten is verplicht (CODEOWNERS).
+- Een branch heet naar zijn issue: `<issuenummer>-korte-omschrijving`, bijvoorbeeld `24-issue-branches`. Maak hem met `gh issue develop <n> --checkout`.
 - Commits: Nederlandse tekst, `Refs #n` (nooit `Closes` of `Fixes`) en `Signed-off-by` (`git commit -s`).
+- In de PR-beschrijving staat `Closes #n`. GitHub sluit het issue dan zodra de PR in `main` is gemerged.
+- De workflow `pr-regels.yml` controleert dat bij elke PR naar `main` (check: `PR-regels / Branchnaam en Closes`). Branches van Dependabot zijn uitgezonderd. Zet die check als required status check in de branch protection, dan kan een PR zonder die afspraak niet worden gemerged.
 - Agents mergen nooit zelf. Tags en releases doe jij.
 - GitHub Pages staat aan; de deploy draait alleen vanaf `main`. Agents veranderen de deploy-job niet zonder jouw ok.
 - Lesinhoud stem je af met Tess. Verzin geen curriculum.

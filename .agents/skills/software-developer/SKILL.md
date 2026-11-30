@@ -55,9 +55,9 @@ Geen `--no-verify`. Los de fout op.
 
 ## Workflow E: commit en PR
 
-1. Branch vanaf `main`.
-2. Commit in het Nederlands, met `Refs #n` (nooit `Closes` of `Fixes`) en `Signed-off-by` (`git commit -s`). Geen issue? Maak er een.
-3. Open een PR, vraag review van `SvenImholz`. GitHub-werk van Grok Bot loopt via Imbotz.
+1. Zorg voor een issue (geen issue? Maak er een) en maak de branch vanaf `main` met `gh issue develop <n> --checkout`. De naam is `<issuenummer>-korte-omschrijving`, bijvoorbeeld `24-issue-branches` (`--name` als de voorgestelde naam te lang is).
+2. Commit in het Nederlands, met `Refs #n` (nooit `Closes` of `Fixes`) en `Signed-off-by` (`git commit -s`).
+3. Open een PR met `Closes #n` in de beschrijving, vraag review van `SvenImholz`. De check `PR-regels / Branchnaam en Closes` moet groen zijn; rood betekent een verkeerde branchnaam of een ontbrekende `Closes #n`. Een verkeerde branchnaam los je op met een nieuwe branch en een nieuwe PR. GitHub-werk van Grok Bot loopt via Imbotz.
 4. Nooit zelf mergen. Geen tags of releases. De deploy naar Pages draait alleen vanaf `main`; verander de deploy-job niet zonder ok van Sven.
 
 ## Als de check faalt
