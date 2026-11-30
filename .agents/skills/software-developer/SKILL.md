@@ -18,6 +18,7 @@ Stappenplan voor terugkerend werk in deze repo. De uitleg en de reden achter de 
 ## Workflow A: een reeks of pagina toevoegen
 
 1. Maak `src/reeksen/<reeks>/` met `index.md` en de pagina's. Geen YAML-frontmatter in de Markdown.
+   Afbeeldingen gaan in `src/assets/` (relatief pad vanaf de pagina), met herkomst en licentie in `src/assets/README.md`.
 2. Zet de pagina's met de hand in `src/SUMMARY.md` (zoals mdBook het bedoelt). Ontbreekt een bestand, dan maakt mdBook het bij de build.
 3. `mise run build` en kijk of de pagina in `book/` staat, met dezelfde navigatie als in `SUMMARY.md`.
 
@@ -54,10 +55,10 @@ Geen `--no-verify`. Los de fout op.
 
 ## Workflow E: commit en PR
 
-1. Branch vanaf `main` (of op de fase-0-stack als die nog niet op `main` staat; noem dat in de PR).
+1. Branch vanaf `main`.
 2. Commit in het Nederlands, met `Refs #n` (nooit `Closes` of `Fixes`) en `Signed-off-by` (`git commit -s`). Geen issue? Maak er een.
 3. Open een PR, vraag review van `SvenImholz`. GitHub-werk van Grok Bot loopt via Imbotz.
-4. Nooit zelf mergen. Geen tags of releases. Pages en de deploy-job blijven uit.
+4. Nooit zelf mergen. Geen tags of releases. De deploy naar Pages draait alleen vanaf `main`; verander de deploy-job niet zonder ok van Sven.
 
 ## Als de check faalt
 
@@ -71,4 +72,4 @@ Geen `--no-verify`. Los de fout op.
 
 ## Niet aanraken
 
-`book/`, `node_modules/`, `.gradle/`, `**/build/`, de inactieve Pages-deploy-job. Uitwerkingen en lesverloop horen in de privé-repo `software-developer.docent`; link daar niet naar vanaf de site.
+`book/`, `node_modules/`, `.gradle/`, `**/build/`, de Pages-deploy-job (alleen met ok van Sven). Uitwerkingen en lesverloop horen in de privé-repo `software-developer.docent`; link daar niet naar vanaf de site.

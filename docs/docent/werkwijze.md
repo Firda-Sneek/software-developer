@@ -22,7 +22,7 @@ Het staat bewust **niet** op de studentensite: het ligt buiten `src/` en staat n
 - Werk op een branch en open een PR. De review door het team Docenten is verplicht (CODEOWNERS).
 - Commits: Nederlandse tekst, `Refs #n` (nooit `Closes` of `Fixes`) en `Signed-off-by` (`git commit -s`).
 - Agents mergen nooit zelf. Tags en releases doe jij.
-- GitHub Pages en de deploy-job blijven uit tot jij ze aanzet.
+- GitHub Pages staat aan; de deploy draait alleen vanaf `main`. Agents veranderen de deploy-job niet zonder jouw ok.
 - Lesinhoud stem je af met Tess. Verzin geen curriculum.
 - Geen leerlinggegevens in de repo, ook niet in voorbeelden of screenshots. Alleen fictieve gegevens.
 

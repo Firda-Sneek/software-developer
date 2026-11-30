@@ -4,9 +4,7 @@ Korte instructie voor AI-codeeragents in deze repository.
 
 Openbare studentensite van de opleiding Software Development (Firda Sneek): lessen, opdrachten, projectdocumentatie en voorbeeldcode. Gebouwd met mdBook en sli.dev, in de Firda-huisstijl.
 
-Op `main` staat nog het skelet (README, licentie, CODEOWNERS). De build, het thema, de print-CSS, de voorbeelddecks en CI zitten in de open PR-stack #10 tot en met #13 (#9 is gemerged). De commando's hieronder gelden zodra die stack op `main` staat; tot die tijd werk je op die branches of erna.
-
-Beoogde URL: <https://firda-sneek.github.io/software-developer/>. GitHub Pages gaat pas aan na expliciete ok van Sven.
+De site staat op <https://firda-sneek.github.io/software-developer/>. GitHub Pages staat aan (bron: GitHub Actions) en deployt alleen vanaf `main`.
 
 ## Commando's
 
@@ -23,7 +21,7 @@ Installeer tools met `mise install` (Java 21, Gradle, mdBook 0.5.4, Rust en rust
 | `mise run test-scripts` | Draait de unittests van de rust-scripts (`regions.rs`, `print-qr.rs`) |
 | `mise run setup` | Zet de pre-commit hook aan (`git config core.hooksPath .githooks`) |
 
-CI (`.github/workflows/bouw.yml`, in PR #13) draait `mise run build` en uploadt `book/` als Pages-artifact. De deploy-job staat bewust op `if: false`. Zet die niet zelf aan en zet Pages niet zelf aan.
+CI (`.github/workflows/bouw.yml`) draait `mise run build` en uploadt `book/` als Pages-artifact. De deploy-job draait alleen bij een push of handmatige run op `main`; op pull requests wordt hij overgeslagen. Verander de deploy-voorwaarde of de Pages-instellingen niet zonder ok van Sven.
 
 Hulpscripts: alleen waar mdBook of mise het niet zelf kan, en dan als `rust-script`-bestand (`.rs`, afhankelijkheden in het `cargo`-blok in de doc-comment). Geen Python, geen `.sh` of `.ps1`. Blijf zo dicht mogelijk bij gewone mdBook: eigen tooling is een uitzondering. De mdBook-preprocessor en include-check voor regions (`scripts/regions.rs`) en de printfooter (`scripts/print-qr.rs`) zijn de enige uitzonderingen.
 
@@ -33,6 +31,7 @@ De include-check draait ook in `mise run build`, in CI en bij elke `git commit` 
 
 - `src/SUMMARY.md`: bron van de structuur, met de hand. Een nieuwe pagina hoort daar eerst. Ontbreekt het bestand, dan maakt mdBook het bij de build (`create-missing = true`).
 - `src/`: mdBook-bron (jaren, reeksen, projectopdrachten, projectdocumentatie).
+- `src/assets/`: afbeeldingen en logo's voor de site, met herkomst en licentie per bestand in `src/assets/README.md`. Verwijs vanuit een pagina met een relatief pad, bijvoorbeeld `../assets/foto.jpg`.
 - `theme/`: Firda-thema en de fonts (WOFF2 staan in git; mdBook neemt `theme/fonts/` zelf mee, met `hash-files = false`).
 - `slides/`: sli.dev-decks (gebouwd met de mise-taak `decks`).
 - `scripts/`: rust-scripts: `regions.rs` (mdBook-preprocessor en include-check voor regions) en `print-qr.rs` (printfooter).
@@ -65,16 +64,16 @@ Include nooit een heel bestand uit `voorbeelden/`. Details, voorbeelden en foutm
 
 - De check in `scripts/regions.rs` uitzetten of omzeilen om een kapotte verwijzing te verbergen. Los de verwijzing op.
 - Gegenereerde output: `book/`, `node_modules/`, `.gradle/`, `**/build/`.
-- De inactieve Pages-deploy-job.
+- De deploy-job en de Pages-instellingen (alleen met ok van Sven).
 - Echte leerlinggegevens: nooit in de repo, testdata of screenshots. Alleen fictieve gegevens.
 - Nooit naar Eduarte schrijven.
 - Geen wachtwoorden, tokens of codes in de chat of in de repo.
 - Geen tags of releases maken; dat doet Sven.
-- Niets openbaar maken of Pages aanzetten zonder expliciete ok van Sven.
+- Niets nieuws openbaar maken (andere repo's, nieuwe sites) zonder expliciete ok van Sven. Wat op `main` komt, staat na de deploy openbaar op de site.
 
 ## Pull requests
 
-- Branch vanaf `main`, tenzij je bewust op de fase-0-stack voortbouwt.
+- Branch vanaf `main`.
 - Commits: `Refs #n` (nooit `Closes` of `Fixes`), en altijd `Signed-off-by` (`git commit -s`).
 - GitHub-werk van Grok Bot loopt via het account **Imbotz**, zodat Sven als controleur kan goedkeuren.
 - Review en merge door Sven of een docent (verplichte review door het team Docenten). Nooit zelf mergen.
