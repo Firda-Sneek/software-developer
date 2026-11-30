@@ -12,7 +12,7 @@ Stappenplan voor terugkerend werk in deze repo. De uitleg en de reden achter de 
 - Lesinhoud verzin je niet. Stem af met Tess of Sven.
 - Geen leerlinggegevens, nooit. Alleen fictieve data.
 - Code, regionamen en identifiers in het Engels. Standaardtaal voor nieuwe code en scripts is Rust (JS alleen als dat logischer is). Losse hulptools zijn `rust-script`-bestanden, alleen als mdBook of mise het niet zelf kan. Geen Python of `uv`.
-- Draai commando's via `mise run …` vanuit de repowortel. Eerst `mise install` en `npm ci`.
+- Draai commando's via `mise run …` vanuit de repowortel. Eerst `mise install` en `mise run setup` (hook en `npm ci`). Node komt uit mise; `decks` en `slides` installeren de npm-pakketten zelf als ze ontbreken. Een deck live bekijken: `mise run slides slides/<reeks>/<naam>.md`.
 - Hook aan? Controleer met `git config core.hooksPath`. Staat die niet op `.githooks`, draai `mise run setup`.
 
 ## Workflow A: een reeks of pagina toevoegen

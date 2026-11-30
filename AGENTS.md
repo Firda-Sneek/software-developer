@@ -8,7 +8,7 @@ De site staat op <https://firda-sneek.github.io/software-developer/>. GitHub Pag
 
 ## Commando's
 
-Installeer tools met `mise install` (Java 21, Gradle, mdBook 0.5.4, Rust en rust-script) en daarna `npm ci` voor de decks. Zet daarna eenmalig de pre-commit hook aan met `mise run setup`.
+Installeer tools met `mise install` (Java 21, Gradle, mdBook 0.5.4, Rust, rust-script en Node 26, dezelfde LTS als CI). Draai daarna eenmalig `mise run setup`: dat zet de pre-commit hook aan en doet `npm ci` voor Slidev. Node komt uit mise, niet uit nvm of een globale installatie; de decktaken installeren de npm-pakketten zelf als `node_modules` ontbreekt.
 
 | Task | Wat het doet |
 | --- | --- |
@@ -17,9 +17,11 @@ Installeer tools met `mise install` (Java 21, Gradle, mdBook 0.5.4, Rust en rust
 | `mise run build` | Volledige lokale site: voorbeelden, include-check, mdBook, print-QR en decks |
 | `mise run qr` | Zet de printfooter met QR in de gebouwde HTML (`scripts/print-qr.rs`) |
 | `mise run decks` | Bouwt de sli.dev-decks naar `book/slides/` (roept `slidev build` direct aan; één regel per deck in `mise.toml`) |
+| `mise run slides [deck]` | Opent een deck live met de Slidev dev-server op <http://localhost:3030/> (standaard `slides/voorbeeld/dummy.md`) |
+| `mise run npm-install` | `npm ci`, alleen als `node_modules` ontbreekt of ouder is dan `package-lock.json` (draait vanzelf vóór `decks` en `slides`) |
 | `mise run check-includes` | Controleert alle `#region`-verwijzingen in `src/` en `slides/` (exit 1 bij een fout) |
 | `mise run test-scripts` | Draait de unittests van de rust-scripts (`regions.rs`, `print-qr.rs`) |
-| `mise run setup` | Zet de pre-commit hook aan (`git config core.hooksPath .githooks`) |
+| `mise run setup` | Zet de pre-commit hook aan (`git config core.hooksPath .githooks`) en doet `npm ci` |
 
 CI (`.github/workflows/bouw.yml`) draait `mise run build` en uploadt `book/` als Pages-artifact. De deploy-job draait alleen bij een push of handmatige run op `main`; op pull requests wordt hij overgeslagen. Verander de deploy-voorwaarde of de Pages-instellingen niet zonder ok van Sven.
 

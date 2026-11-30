@@ -106,7 +106,7 @@ mise install
 mise run setup
 ```
 
-`mise run setup` doet `git config core.hooksPath .githooks`. De hook is een minimaal bestand dat `mise run check-includes` aanroept; er staan geen `.sh`- of `.ps1`-scripts in de repo. Hij controleert de werkmap, niet alleen wat je gestaged hebt. Een commit voorbij de hook forceren (`--no-verify`) doen we niet; CI vangt het alsnog.
+`mise run setup` doet `git config core.hooksPath .githooks` en `npm ci` (Slidev). De hook is een minimaal bestand dat `mise run check-includes` aanroept; er staan geen `.sh`- of `.ps1`-scripts in de repo. Hij controleert de werkmap, niet alleen wat je gestaged hebt. Een commit voorbij de hook forceren (`--no-verify`) doen we niet; CI vangt het alsnog.
 
 De unittests van het script draai je met `mise run test-scripts`.
 
@@ -126,7 +126,7 @@ We gebruiken wat mdBook en mise zelf kunnen en schrijven alleen tooling waar dat
 
 - **Inhoudsopgave:** `src/SUMMARY.md` met de hand, `create-missing = true` in `book.toml`. Geen generator.
 - **Fonts:** de WOFF2-bestanden staan in `theme/fonts/`; mdBook kopieert ze naar `book/fonts/`. `hash-files = false` in `book.toml` houdt de bestandsnamen vast, zodat `firda.css` ernaar kan verwijzen. Herkomst en SHA-256's staan in `theme/fonts/README.md`.
-- **Decks:** geen script, maar de mise-taak `decks` die `slidev build` aanroept, één regel per deck.
+- **Decks:** geen script, maar de mise-taak `decks` die `slidev build` aanroept, één regel per deck. Node staat als mise-tool in `mise.toml` (zelfde LTS als CI); de taak `npm-install` doet `npm ci` als `node_modules` ontbreekt, en `decks` en `slides` hangen daarvan af. Live een deck bekijken: `mise run slides slides/<reeks>/<naam>.md` (dev-server op <http://localhost:3030/>).
 - **Eigen tooling** is er alleen voor wat mdBook niet kan: `scripts/regions.rs` (preprocessor en include-check) en `scripts/print-qr.rs` (printfooter met QR).
 
 Welke taal:
