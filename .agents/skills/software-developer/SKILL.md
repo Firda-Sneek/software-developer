@@ -12,7 +12,7 @@ Stappenplan voor terugkerend werk in deze repo. De uitleg en de reden achter de 
 - Lesinhoud verzin je niet. Stem af met Tess of Sven.
 - Geen leerlinggegevens, nooit. Alleen fictieve data.
 - Code, regionamen en identifiers in het Engels. Standaardtaal voor nieuwe code en scripts is Rust (JS alleen als dat logischer is). Losse hulptools zijn `rust-script`-bestanden, alleen als mdBook of mise het niet zelf kan. Geen Python of `uv`.
-- Draai commando's via `mise run …` vanuit de repowortel. Eerst `mise install` en `npm ci`.
+- Draai commando's via `mise run …` vanuit de repowortel. Eerst `mise install` en `mise run setup` (hook en `npm ci`). Node komt uit mise; `decks` en `slides` installeren de npm-pakketten zelf als ze ontbreken. Een deck live bekijken: `mise run slides slides/<reeks>/<naam>.md`.
 - Hook aan? Controleer met `git config core.hooksPath`. Staat die niet op `.githooks`, draai `mise run setup`.
 
 ## Workflow A: een reeks of pagina toevoegen
@@ -33,7 +33,7 @@ Code staat nooit inline in Markdown. Altijd een bronbestand met een region.
 3. Pagina (pad relatief aan de pagina), binnen een codeblok met de juiste taal:
    `{{#include ../../../voorbeelden/<reeks>/<project>/src/main/kotlin/…/Bestand.kt:greeting}}`
 4. Deck (pad relatief aan het deck, niet `@/`): `<<< ../../voorbeelden/<reeks>/<project>/…/Bestand.kt#greeting kotlin`
-   Nieuw deck? Maak `slides/<reeks>/<naam>.md` en kopieer de regel in de taak `decks` in `mise.toml` (pas naam, `--base` en `--out` aan).
+   Nieuw deck? Maak `slides/<reeks>/<naam>.md` met `routerMode: hash` in de headmatter, en kopieer de regel in de taak `decks` in `mise.toml` (pas naam, `--base` en `--out` aan). Zet het deck op `src/presentaties/index.md` en embed het op de pagina over het onderwerp: `<div class="deck-embed"><iframe src="../../slides/<reeks>/<naam>/index.html" title="…" loading="lazy" allowfullscreen></iframe></div>` (pad relatief aan de pagina).
 5. `mise run compile` (moet slagen), `mise run check-includes`, `mise run build`.
 6. Controleer in `book/<pagina>.html` en `book/slides/…` dat alleen het fragment staat: geen `#region`-regels, geen leeg blok.
 

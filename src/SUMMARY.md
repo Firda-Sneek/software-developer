@@ -28,6 +28,10 @@
   - [Acceptatie testrapport](projectdocumentatie/acceptatietestrapport.md)
   - [Reflectieverslag](projectdocumentatie/reflectieverslag.md)
 
+# Presentaties
+
+- [Alle presentaties](presentaties/index.md)
+
 # Projectopdrachten
 
 - [Overzicht](projectopdrachten/index.md)
