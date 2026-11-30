@@ -1,8 +1,11 @@
 // Klein Firda-laagje bovenop de standaard mdBook-chrome:
 // logo boven in de sidebar (zonder driehoek) en leesbare themanamen.
 (function () {
+  // mdBook zet in elke pagina `path_to_root` ("" op de startpagina, "../" een map dieper).
+  // Zonder die variabele valt het terug op het pad van book.js (met of zonder hash).
   function padNaarWortel() {
-    var script = document.querySelector('script[src*="book-"]');
+    if (typeof path_to_root === "string") return path_to_root;
+    var script = document.querySelector('script[src$="book.js"], script[src*="book-"]');
     var src = script && script.getAttribute("src");
     if (!src || src.indexOf("/") === -1) return "";
     return src.slice(0, src.lastIndexOf("/") + 1);
