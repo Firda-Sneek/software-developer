@@ -1,6 +1,4 @@
 [tools]
-java = "temurin-21"
-gradle = "9"
 mdbook = "0.5.4"
 rust = "1.94"
 "github:fornwall/rust-script" = "0.36.0"
@@ -21,10 +19,6 @@ run = ["rust-script --test scripts/regions.rs", "rust-script --test scripts/prin
 description = "Zet de pre-commit hook aan (git config core.hooksPath .githooks)"
 run = "git config core.hooksPath .githooks"
 
-[tasks.compile]
-description = "Compileer de voorbeeldprojecten in voorbeelden/"
-run = "gradle -p voorbeelden/voorbeeld/hello compileKotlin --no-daemon"
-
 [tasks.qr]
 description = "Zet in elke gebouwde pagina een printfooter met QR (na mdbook build)"
 run = "rust-script scripts/print-qr.rs"
@@ -38,8 +32,8 @@ run = [
 ]
 
 [tasks.build]
-description = "Volledige lokale site-build (voorbeelden, include-check, mdBook, QR, decks)"
-depends = ["compile", "check-includes"]
+description = "Volledige lokale site-build (include-check, mdBook, QR, decks)"
+depends = ["check-includes"]
 run = [
   "mdbook build",
   "rust-script scripts/print-qr.rs",

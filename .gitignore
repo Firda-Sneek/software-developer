@@ -1,9 +1,6 @@
 # Build output
 book/
 node_modules/
-.gradle/
-**/build/
-!**/src/**/build/
 
 # Editor / OS
 .idea/

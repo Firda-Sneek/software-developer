@@ -26,7 +26,7 @@ Stappenplan voor terugkerend werk in deze repo. De uitleg en de reden achter de 
 
 Code staat nooit inline in Markdown. Altijd een bronbestand met een region.
 
-1. Zet of vind de code in `voorbeelden/<reeks>/<project>/…` (compileerbaar project).
+1. Zet of vind de code in `voorbeelden/<reeks>/<project>/…` (een gewoon bronbestand; het wordt niet gecompileerd, alleen gehighlight).
 2. Omring het stukje met markers, naam in het Engels, eind met naam:
    - `// #region greeting` … `// #endregion greeting` (Kotlin, Rust, Java, JS, TS)
    - `# region greeting` … `# endregion greeting` (Python)
@@ -34,7 +34,7 @@ Code staat nooit inline in Markdown. Altijd een bronbestand met een region.
    `{{#include ../../../voorbeelden/<reeks>/<project>/src/main/kotlin/…/Bestand.kt:greeting}}`
 4. Deck (pad relatief aan het deck, niet `@/`): `<<< ../../voorbeelden/<reeks>/<project>/…/Bestand.kt#greeting kotlin`
    Nieuw deck? Maak `slides/<reeks>/<naam>.md` en kopieer de regel in de taak `decks` in `mise.toml` (pas naam, `--base` en `--out` aan).
-5. `mise run compile` (moet slagen), `mise run check-includes`, `mise run build`.
+5. `mise run check-includes`, `mise run build`.
 6. Controleer in `book/<pagina>.html` en `book/slides/…` dat alleen het fragment staat: geen `#region`-regels, geen leeg blok.
 
 Niet doen: een heel bestand uit `voorbeelden/` includen, `ANCHOR:` gebruiken, kaal `#endregion` schrijven, dezelfde regionaam twee keer in één bestand.
@@ -72,4 +72,4 @@ Geen `--no-verify`. Los de fout op.
 
 ## Niet aanraken
 
-`book/`, `node_modules/`, `.gradle/`, `**/build/`, de Pages-deploy-job (alleen met ok van Sven). Uitwerkingen en lesverloop horen in de privé-repo `software-developer.docent`; link daar niet naar vanaf de site.
+`book/`, `node_modules/`, de Pages-deploy-job (alleen met ok van Sven). Uitwerkingen en lesverloop horen in de privé-repo `software-developer.docent`; link daar niet naar vanaf de site.

@@ -8,13 +8,12 @@ De site staat op <https://firda-sneek.github.io/software-developer/>. GitHub Pag
 
 ## Commando's
 
-Installeer tools met `mise install` (Java 21, Gradle, mdBook 0.5.4, Rust en rust-script) en daarna `npm ci` voor de decks. Zet daarna eenmalig de pre-commit hook aan met `mise run setup`.
+Installeer tools met `mise install` (mdBook 0.5.4, Rust en rust-script) en daarna `npm ci` voor de decks. Zet daarna eenmalig de pre-commit hook aan met `mise run setup`.
 
 | Task | Wat het doet |
 | --- | --- |
 | `mise run paginas` | Maakt ontbrekende Markdown-pagina's uit `src/SUMMARY.md` en bouwt de site |
-| `mise run compile` | Compileert de voorbeeldprojecten in `voorbeelden/` |
-| `mise run build` | Volledige lokale site: voorbeelden, include-check, mdBook, print-QR en decks |
+| `mise run build` | Volledige lokale site: include-check, mdBook, print-QR en decks |
 | `mise run qr` | Zet de printfooter met QR in de gebouwde HTML (`scripts/print-qr.rs`) |
 | `mise run decks` | Bouwt de sli.dev-decks naar `book/slides/` (roept `slidev build` direct aan; één regel per deck in `mise.toml`) |
 | `mise run check-includes` | Controleert alle `#region`-verwijzingen in `src/` en `slides/` (exit 1 bij een fout) |
@@ -35,7 +34,7 @@ De include-check draait ook in `mise run build`, in CI en bij elke `git commit` 
 - `theme/`: Firda-thema en de fonts (WOFF2 staan in git; mdBook neemt `theme/fonts/` zelf mee, met `hash-files = false`).
 - `slides/`: sli.dev-decks (gebouwd met de mise-taak `decks`).
 - `scripts/`: rust-scripts: `regions.rs` (mdBook-preprocessor en include-check voor regions) en `print-qr.rs` (printfooter).
-- `voorbeelden/`: voorbeeldprojecten (o.a. Kotlin). Alle code die in pagina's of dia's komt staat hier, nooit inline in Markdown.
+- `voorbeelden/`: voorbeeldcode (o.a. Kotlin). Alle code die in pagina's of dia's komt staat hier, nooit inline in Markdown. De bestanden zijn er alleen voor de syntax highlighting: ze worden niet gecompileerd of gerund, en er hoort geen buildtool (Gradle, Cargo, npm) bij.
 - `docs/docent/werkwijze.md`: de werkwijze voor Sven. Enige bron; niet op de site.
 - `.agents/skills/software-developer/SKILL.md`: stappenplannen voor terugkerend werk. Lees die voordat je aan lessen, voorbeeldcode of de build werkt.
 - `.githooks/`: de pre-commit hook.
@@ -63,7 +62,7 @@ Include nooit een heel bestand uit `voorbeelden/`. Details, voorbeelden en foutm
 ## Niet aanraken
 
 - De check in `scripts/regions.rs` uitzetten of omzeilen om een kapotte verwijzing te verbergen. Los de verwijzing op.
-- Gegenereerde output: `book/`, `node_modules/`, `.gradle/`, `**/build/`.
+- Gegenereerde output: `book/`, `node_modules/`.
 - De deploy-job en de Pages-instellingen (alleen met ok van Sven).
 - Echte leerlinggegevens: nooit in de repo, testdata of screenshots. Alleen fictieve gegevens.
 - Nooit naar Eduarte schrijven.
