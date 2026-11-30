@@ -45,11 +45,7 @@ jobs:
           path: book
 
   deploy:
-    # GitHub Pages is nog niet aangezet. Sven moet in de repo-instellingen
-    # Pages aanzetten (bron: GitHub Actions) en daarna deze `if: false`
-    # verwijderen. Dit job niet zelf aanzetten.
-    if: false
-    name: Deploy naar Pages (inactief)
+    name: Deploy naar Pages
     needs: bouw
     runs-on: ubuntu-latest
     permissions:
