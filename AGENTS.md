@@ -8,7 +8,7 @@ De site staat op <https://firda-sneek.github.io/software-developer/>. GitHub Pag
 
 ## Commando's
 
-Installeer tools met `mise install` (Java 21, Gradle, mdBook 0.5.4, Rust en rust-script) en daarna `npm ci` voor de decks. Zet daarna eenmalig de pre-commit hook aan met `mise run setup`.
+Installeer tools met `mise install` (Java 21, Gradle, mdBook 0.5.4, Rust en rust-script) en daarna `npm ci` voor de decks. Zet daarna eenmalig de git-hooks aan met `mise run hooks`.
 
 | Task | Wat het doet |
 | --- | --- |
@@ -18,14 +18,15 @@ Installeer tools met `mise install` (Java 21, Gradle, mdBook 0.5.4, Rust en rust
 | `mise run qr` | Zet de printfooter met QR in de gebouwde HTML (`scripts/print-qr.rs`) |
 | `mise run decks` | Bouwt de sli.dev-decks naar `book/slides/` (roept `slidev build` direct aan; één regel per deck in `mise.toml`) |
 | `mise run check-includes` | Controleert alle `#region`-verwijzingen in `src/` en `slides/` (exit 1 bij een fout) |
-| `mise run test-scripts` | Draait de unittests van de rust-scripts (`regions.rs`, `print-qr.rs`) |
-| `mise run setup` | Zet de pre-commit hook aan (`git config core.hooksPath .githooks`) |
+| `mise run test-scripts` | Draait de unittests van de rust-scripts (`regions.rs`, `print-qr.rs`, `git-hooks.rs`) |
+| `mise run hooks` | Zet de git-hooks aan (`git config core.hooksPath .githooks`) |
+| `mise run setup` | Zet de git-hooks aan (`git config core.hooksPath .githooks`; zelfde als `hooks`) |
 
 CI (`.github/workflows/bouw.yml`) draait `mise run build` en uploadt `book/` als Pages-artifact. De deploy-job draait alleen bij een push of handmatige run op `main`; op pull requests wordt hij overgeslagen. Verander de deploy-voorwaarde of de Pages-instellingen niet zonder ok van Sven.
 
-Hulpscripts: alleen waar mdBook of mise het niet zelf kan, en dan als `rust-script`-bestand (`.rs`, afhankelijkheden in het `cargo`-blok in de doc-comment). Geen Python, geen `.sh` of `.ps1`. Blijf zo dicht mogelijk bij gewone mdBook: eigen tooling is een uitzondering. De mdBook-preprocessor en include-check voor regions (`scripts/regions.rs`) en de printfooter (`scripts/print-qr.rs`) zijn de enige uitzonderingen.
+Hulpscripts: alleen waar mdBook of mise het niet zelf kan, en dan als `rust-script`-bestand (`.rs`, afhankelijkheden in het `cargo`-blok in de doc-comment). Geen Python, geen `.sh` of `.ps1`. Blijf zo dicht mogelijk bij gewone mdBook: eigen tooling is een uitzondering. De mdBook-preprocessor en include-check voor regions (`scripts/regions.rs`), de printfooter (`scripts/print-qr.rs`) en de git-hookchecks (`scripts/git-hooks.rs`) zijn de enige uitzonderingen.
 
-De include-check draait ook in `mise run build`, in CI en bij elke `git commit` (hook in `.githooks/pre-commit`). Omzeil hem niet met `--no-verify`.
+De include-check draait ook in `mise run build`, in CI en bij elke `git commit` (hook in `.githooks/pre-commit`). Dezelfde hook weigert een commit op `main` of op een branch die niet `<issuenummer>-korte-omschrijving` heet. `.githooks/commit-msg` eist `Refs #n` en `Signed-off-by` in het commitbericht (merge-commits en `fixup!`/`squash!` slaat hij over). `Closes #n` staat in de PR-beschrijving en wordt alleen in CI gecontroleerd. Omzeil de hooks niet met `--no-verify`.
 
 ## Structuur
 
@@ -34,11 +35,11 @@ De include-check draait ook in `mise run build`, in CI en bij elke `git commit` 
 - `src/assets/`: afbeeldingen en logo's voor de site, met herkomst en licentie per bestand in `src/assets/README.md`. Verwijs vanuit een pagina met een relatief pad, bijvoorbeeld `../assets/foto.jpg`.
 - `theme/`: Firda-thema en de fonts (WOFF2 staan in git; mdBook neemt `theme/fonts/` zelf mee, met `hash-files = false`).
 - `slides/`: sli.dev-decks (gebouwd met de mise-taak `decks`).
-- `scripts/`: rust-scripts: `regions.rs` (mdBook-preprocessor en include-check voor regions) en `print-qr.rs` (printfooter).
+- `scripts/`: rust-scripts: `regions.rs` (mdBook-preprocessor en include-check voor regions), `print-qr.rs` (printfooter) en `git-hooks.rs` (branchnaam en commitbericht).
 - `voorbeelden/`: voorbeeldprojecten (o.a. Kotlin). Alle code die in pagina's of dia's komt staat hier, nooit inline in Markdown.
 - `docs/docent/werkwijze.md`: de werkwijze voor Sven. Enige bron; niet op de site.
 - `.agents/skills/software-developer/SKILL.md`: stappenplannen voor terugkerend werk. Lees die voordat je aan lessen, voorbeeldcode of de build werkt.
-- `.githooks/`: de pre-commit hook.
+- `.githooks/`: de hooks (`pre-commit` en `commit-msg`). Eenmalig aanzetten met `mise run hooks`.
 - `book/`: build-output, niet committen.
 
 Docentmateriaal hoort in de privé-repo [software-developer.docent](https://github.com/Firda-Sneek/software-developer.docent). Link vanuit deze publieke site niet naar die repo.
@@ -77,6 +78,7 @@ Include nooit een heel bestand uit `voorbeelden/`. Details, voorbeelden en foutm
 - Branch vanaf `main`, genoemd naar het issue: `<issuenummer>-korte-omschrijving` (kleine letters, cijfers, streepjes). Maak hem met `gh issue develop <n> --checkout` (eventueel met `--name <n>-omschrijving`).
 - Commits: `Refs #n` (nooit `Closes` of `Fixes`), en altijd `Signed-off-by` (`git commit -s`).
 - PR-beschrijving: `Closes #n`, zodat GitHub het issue sluit zodra de PR in `main` is gemerged.
-- De check `PR-regels / Branchnaam en Closes` (`.github/workflows/pr-regels.yml`) faalt als de branchnaam of de `Closes #n` niet klopt. Branches van Dependabot zijn uitgezonderd.
+- Lokaal controleren de git-hooks de branchnaam en het commitbericht (aanzetten: `mise run hooks`). Direct committen op `main` wordt geweigerd.
+- De check `PR-regels / Branchnaam en Closes` (`.github/workflows/pr-regels.yml`) faalt als de branchnaam of de `Closes #n` in de PR-beschrijving niet klopt. `Closes #n` zit niet in de lokale hooks: een hook ziet de PR-beschrijving niet. Branches van Dependabot zijn uitgezonderd.
 - GitHub-werk van Grok Bot loopt via het account **Imbotz**, zodat Sven als controleur kan goedkeuren.
 - Review en merge door Sven of een docent (verplichte review door het team Docenten). Nooit zelf mergen.

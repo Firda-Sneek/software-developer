@@ -13,7 +13,7 @@ Stappenplan voor terugkerend werk in deze repo. De uitleg en de reden achter de 
 - Geen leerlinggegevens, nooit. Alleen fictieve data.
 - Code, regionamen en identifiers in het Engels. Standaardtaal voor nieuwe code en scripts is Rust (JS alleen als dat logischer is). Losse hulptools zijn `rust-script`-bestanden, alleen als mdBook of mise het niet zelf kan. Geen Python of `uv`.
 - Draai commando's via `mise run …` vanuit de repowortel. Eerst `mise install` en `npm ci`.
-- Hook aan? Controleer met `git config core.hooksPath`. Staat die niet op `.githooks`, draai `mise run setup`.
+- Hook aan? Controleer met `git config core.hooksPath`. Staat die niet op `.githooks`, draai `mise run hooks`.
 
 ## Workflow A: een reeks of pagina toevoegen
 
@@ -47,17 +47,17 @@ Niet doen: een heel bestand uit `voorbeelden/` includen, `ANCHOR:` gebruiken, ka
 
 ## Workflow D: controleren voor een commit
 
-1. `mise run check-includes` (draait ook in de pre-commit hook, in `mise run build` en in CI).
-2. `mise run test-scripts` als je `scripts/regions.rs` hebt aangepast.
+1. `mise run check-includes` (draait ook in de pre-commit hook, in `mise run build` en in CI). De hook controleert ook de branchnaam.
+2. `mise run test-scripts` als je `scripts/regions.rs` of `scripts/git-hooks.rs` hebt aangepast.
 3. `mise run build`.
 
 Geen `--no-verify`. Los de fout op.
 
 ## Workflow E: commit en PR
 
-1. Zorg voor een issue (geen issue? Maak er een) en maak de branch vanaf `main` met `gh issue develop <n> --checkout`. De naam is `<issuenummer>-korte-omschrijving`, bijvoorbeeld `24-issue-branches` (`--name` als de voorgestelde naam te lang is).
-2. Commit in het Nederlands, met `Refs #n` (nooit `Closes` of `Fixes`) en `Signed-off-by` (`git commit -s`).
-3. Open een PR met `Closes #n` in de beschrijving, vraag review van `SvenImholz`. De check `PR-regels / Branchnaam en Closes` moet groen zijn; rood betekent een verkeerde branchnaam of een ontbrekende `Closes #n`. Een verkeerde branchnaam los je op met een nieuwe branch en een nieuwe PR. GitHub-werk van Grok Bot loopt via Imbotz.
+1. Zorg voor een issue (geen issue? Maak er een) en maak de branch vanaf `main` met `gh issue develop <n> --checkout`. De naam is `<issuenummer>-korte-omschrijving`, bijvoorbeeld `24-issue-branches` (`--name` als de voorgestelde naam te lang is). De pre-commit hook weigert een commit op `main` of op een andere naam.
+2. Commit in het Nederlands, met `Refs #n` (nooit `Closes` of `Fixes`) en `Signed-off-by` (`git commit -s`). De commit-msg hook controleert dat. Merge-commits en `fixup!`/`squash!` slaat hij over.
+3. Open een PR met `Closes #n` in de beschrijving, vraag review van `SvenImholz`. `Closes #n` wordt alleen in CI gecontroleerd (een hook ziet de PR-beschrijving niet). De check `PR-regels / Branchnaam en Closes` moet groen zijn; rood betekent een verkeerde branchnaam of een ontbrekende `Closes #n`. Een verkeerde branchnaam los je op met een nieuwe branch en een nieuwe PR. GitHub-werk van Grok Bot loopt via Imbotz.
 4. Nooit zelf mergen. Geen tags of releases. De deploy naar Pages draait alleen vanaf `main`; verander de deploy-job niet zonder ok van Sven.
 
 ## Als de check faalt
