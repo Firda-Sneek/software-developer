@@ -112,7 +112,7 @@ mise install
 mise run hooks
 ```
 
-`mise run hooks` doet `git config core.hooksPath .githooks` (`mise run setup` doet dat ook). De hookbestanden zelf zijn minimaal: ze roepen `rust-script scripts/git-hooks.rs` aan (en `pre-commit` daarna `mise run check-includes`). Er staan geen `.sh`- of `.ps1`-scripts met logica in de repo. De include-check controleert de werkmap, niet alleen wat je gestaged hebt. Een commit voorbij de hooks forceren (`--no-verify`) doen we niet; CI vangt branchnaam en `Closes #n` alsnog.
+`mise run hooks` doet `git config core.hooksPath .githooks`. `mise run setup` doet dat ook, en installeert daarnaast de npm-pakketten (`npm ci`, Slidev). De hookbestanden zelf zijn minimaal: ze roepen `rust-script scripts/git-hooks.rs` aan (en `pre-commit` daarna `mise run check-includes`). Er staan geen `.sh`- of `.ps1`-scripts met logica in de repo. De include-check controleert de werkmap, niet alleen wat je gestaged hebt. Een commit voorbij de hooks forceren (`--no-verify`) doen we niet; CI vangt branchnaam en `Closes #n` alsnog.
 
 De unittests van het script draai je met `mise run test-scripts`.
 
@@ -122,7 +122,7 @@ De unittests van het script draai je met `mise run test-scripts`.
 2. Maak de map `src/reeksen/<reeks>/` met een `index.md` en de pagina's. Zet ze met de hand in `src/SUMMARY.md`. Ontbreekt een bestand, dan maakt mdBook het bij de build (`create-missing = true`; `mise run paginas`).
 3. Maak (of breid uit) het voorbeeldproject onder `voorbeelden/<reeks>/<project>/` en zet `#region`-markers om de stukjes die je laat zien. `mise run compile` moet blijven slagen.
 4. Verwijs in de pagina met `{{#include …:naam}}` en in het deck met `<<< …#naam taal`. Zelfde region, geen kopie.
-5. Deck nodig? Zet het in `slides/<reeks>/<naam>.md`, voeg een regel toe in de taak `decks` in `mise.toml` (kopieer de bestaande en pas naam en mappen aan) en link ernaar vanaf de reekspagina.
+5. Deck nodig? Zet het in `slides/<reeks>/<naam>.md` met `routerMode: hash` in de headmatter, en voeg een regel toe in de taak `decks` in `mise.toml` (kopieer de bestaande en pas naam en mappen aan). Zet het deck op `src/presentaties/index.md` en embed het op de pagina over het onderwerp met `<div class="deck-embed"><iframe src="…/slides/<reeks>/<naam>/index.html" title="…"></iframe></div>` (pad relatief aan de pagina).
 6. Draai `mise run build`. Kijk in `book/` en `book/slides/` of het fragment klopt, zonder markerregels en zonder lege blokken.
 7. Commit met `Refs #n` en `Signed-off-by`, open een PR en vraag review.
 
@@ -132,7 +132,7 @@ We gebruiken wat mdBook en mise zelf kunnen en schrijven alleen tooling waar dat
 
 - **Inhoudsopgave:** `src/SUMMARY.md` met de hand, `create-missing = true` in `book.toml`. Geen generator.
 - **Fonts:** de WOFF2-bestanden staan in `theme/fonts/`; mdBook kopieert ze naar `book/fonts/`. `hash-files = false` in `book.toml` houdt de bestandsnamen vast, zodat `firda.css` ernaar kan verwijzen. Herkomst en SHA-256's staan in `theme/fonts/README.md`.
-- **Decks:** geen script, maar de mise-taak `decks` die `slidev build` aanroept, één regel per deck.
+- **Decks:** geen script, maar de mise-taak `decks` die `slidev build` aanroept, één regel per deck. Node staat als mise-tool in `mise.toml` (zelfde LTS als CI); de taak `npm-install` doet `npm ci` als `node_modules` ontbreekt, en `decks` en `slides` hangen daarvan af. Live een deck bekijken: `mise run slides slides/<reeks>/<naam>.md` (dev-server op <http://localhost:3030/>).
 - **Eigen tooling** is er alleen voor wat mdBook of git niet zelf afdwingen: `scripts/regions.rs` (preprocessor en include-check), `scripts/print-qr.rs` (printfooter met QR) en `scripts/git-hooks.rs` (branchnaam en commitbericht, aangeroepen vanuit `.githooks/`).
 
 Welke taal:

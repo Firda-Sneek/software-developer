@@ -18,20 +18,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Installeer mise-tools (java, gradle, mdBook 0.5.4, rust, rust-script)
+      - name: Installeer mise-tools (java, gradle, mdBook 0.5.4, rust, rust-script, node)
         uses: jdx/mise-action@v5
         with:
           install: true
           cache: true
 
-      - name: Installeer Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: "lts/*"
-          cache: npm
-
-      - name: Installeer npm-pakketten
-        run: npm ci
+      - name: Installeer npm-pakketten (Node via mise)
+        run: mise run npm-install
 
       - name: Unittests van de rust-scripts
         run: mise run test-scripts
