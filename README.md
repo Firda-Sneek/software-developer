@@ -9,10 +9,10 @@ De site staat op <https://firda-sneek.github.io/software-developer/>.
 Je hebt [mise](https://mise.jdx.dev) nodig. Daarna:
 
     mise install
-    mise run setup
+    mise run hooks
     mise run build
 
-De gebouwde site staat in `book/`. `mise run setup` zet de pre-commit hook aan die de code-verwijzingen (regions) controleert en installeert de npm-pakketten voor Slidev. Node komt uit mise (zelfde versie als CI), dus nvm of een globale Node is niet nodig.
+De gebouwde site staat in `book/`. `mise run hooks` zet de git-hooks aan: die controleren de branchnaam, het commitbericht (`Refs #n` en `Signed-off-by`) en de code-verwijzingen (regions). `mise run setup` zet die hooks ook aan en installeert de npm-pakketten voor Slidev. Node komt uit mise (zelfde versie als CI), dus nvm of een globale Node is niet nodig.
 
 Een deck live bekijken terwijl je het schrijft:
 

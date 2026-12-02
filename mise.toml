@@ -17,7 +17,7 @@ run = "rust-script scripts/regions.rs check"
 
 [tasks.test-scripts]
 description = "Draai de unittests van de rust-scripts"
-run = ["rust-script --test scripts/regions.rs", "rust-script --test scripts/print-qr.rs"]
+run = ["rust-script --test scripts/regions.rs", "rust-script --test scripts/print-qr.rs", "rust-script --test scripts/git-hooks.rs"]
 
 [tasks.setup]
 description = "Zet de pre-commit hook aan (git config core.hooksPath .githooks) en installeer de npm-pakketten"
@@ -29,6 +29,10 @@ description = "Installeer de npm-pakketten (Slidev) als node_modules ontbreekt o
 sources = ["package.json", "package-lock.json"]
 outputs = ["node_modules/.package-lock.json"]
 run = "npm ci"
+
+[tasks.hooks]
+description = "Zet de git-hooks aan (git config core.hooksPath .githooks)"
+run = "git config core.hooksPath .githooks"
 
 [tasks.compile]
 description = "Compileer de voorbeeldprojecten in voorbeelden/"

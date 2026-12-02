@@ -1,0 +1,5 @@
+#!/bin/sh
+# Blokkeert een commit zonder Refs #n of Signed-off-by in het bericht.
+# Closes #n hoort in de PR-beschrijving en wordt alleen in CI gecontroleerd.
+# Aanzetten: mise run hooks
+exec mise exec -- rust-script scripts/git-hooks.rs commit-msg "$1"
