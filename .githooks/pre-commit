@@ -1,3 +1,5 @@
 #!/bin/sh
-# Blokkeert een commit als een region-verwijzing kapot is. Aanzetten: mise run setup
+# Blokkeert een commit op main, op een branch die niet naar een issue heet,
+# of als een region-verwijzing kapot is. Aanzetten: mise run hooks
+mise exec -- rust-script scripts/git-hooks.rs pre-commit || exit 1
 exec mise run check-includes

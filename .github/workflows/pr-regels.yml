@@ -1,0 +1,48 @@
+name: PR-regels
+
+# Dwingt de afspraak af voor pull requests naar main (zie AGENTS.md):
+# - de branch heet naar zijn issue: <issuenummer>-korte-omschrijving
+#   (maak hem met `gh issue develop <n> --checkout`);
+# - de PR-beschrijving bevat `Closes #n`, zodat GitHub het issue sluit bij de merge.
+# Branches van Dependabot zijn uitgezonderd.
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pr-regels:
+    name: Branchnaam en Closes
+    runs-on: ubuntu-latest
+    steps:
+      - name: Controleer branchnaam en PR-beschrijving
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          fout=0
+
+          if [[ "$HEAD_REF" == dependabot/* ]]; then
+            echo "Branch '$HEAD_REF' is van Dependabot: geen controle."
+            exit 0
+          fi
+
+          if [[ "$HEAD_REF" =~ ^[0-9]+-[a-z0-9-]+$ ]]; then
+            echo "Branchnaam '$HEAD_REF' is goed."
+          else
+            echo "::error title=Branchnaam::De branch '$HEAD_REF' heet niet naar een issue. Gebruik <issuenummer>-korte-omschrijving (alleen kleine letters, cijfers en streepjes), bijvoorbeeld 24-issue-branches. Maak hem met: gh issue develop <n> --checkout"
+            fout=1
+          fi
+
+          if printf '%s' "$PR_BODY" | grep -Eiq '(closes|fixes|resolves):? +([a-z0-9_.-]+/[a-z0-9_.-]+)?#[0-9]+'; then
+            echo "De PR-beschrijving sluit een issue."
+          else
+            echo "::error title=Closes ontbreekt::De PR-beschrijving bevat geen 'Closes #n'. Zet 'Closes #<issuenummer>' in de beschrijving, zodat GitHub het issue sluit zodra de PR in main is gemerged. In commits blijft 'Refs #n' staan."
+            fout=1
+          fi
+
+          exit "$fout"
