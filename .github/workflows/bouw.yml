@@ -30,7 +30,7 @@ jobs:
       - name: Unittests van de rust-scripts
         run: mise run test-scripts
 
-      - name: Voorbeelden, include-check, mdBook, QR en decks
+      - name: Include-check, mdBook, QR en decks
         run: mise run build
 
       - name: Upload Pages-artifact (alleen book/)

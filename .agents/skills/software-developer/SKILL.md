@@ -26,7 +26,7 @@ Stappenplan voor terugkerend werk in deze repo. De uitleg en de reden achter de 
 
 Code staat nooit inline in Markdown. Altijd een bronbestand met een region.
 
-1. Zet of vind de code in `voorbeelden/<reeks>/<project>/…` (compileerbaar project).
+1. Zet of vind de code in `voorbeelden/<reeks>/<project>/…` (een gewoon bronbestand; het wordt niet gecompileerd, alleen gehighlight).
 2. Omring het stukje met markers, naam in het Engels, eind met naam:
    - `// #region greeting` … `// #endregion greeting` (Kotlin, Rust, Java, JS, TS)
    - `# region greeting` … `# endregion greeting` (Python)
@@ -72,4 +72,4 @@ Geen `--no-verify`. Los de fout op.
 
 ## Niet aanraken
 
-`book/`, `node_modules/`, `.gradle/`, `**/build/`, de Pages-deploy-job (alleen met ok van Sven). Uitwerkingen en lesverloop horen in de privé-repo `software-developer.docent`; link daar niet naar vanaf de site.
+`book/`, `node_modules/`, de Pages-deploy-job (alleen met ok van Sven). Uitwerkingen en lesverloop horen in de privé-repo `software-developer.docent`; link daar niet naar vanaf de site.

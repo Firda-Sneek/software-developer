@@ -10,8 +10,8 @@ Het staat bewust **niet** op de studentensite: het ligt buiten `src/` en staat n
 | --- | --- |
 | `src/` | De lespagina's (Markdown, mdBook). `src/SUMMARY.md` is de inhoudsopgave en wordt met de hand onderhouden, zoals mdBook het bedoelt. |
 | `slides/` | De Slidev-decks (Markdown). Elk deck heeft een regel in de mise-taak `decks`. |
-| `voorbeelden/` | De voorbeeldcode: echte, compileerbare projecten. Hier woont alle code die in pagina's en dia's komt. |
-| `scripts/` | Rust-scripts: `regions.rs` (regions), `print-qr.rs` (printfooter) en `git-hooks.rs` (branchnaam en commitbericht). Zie paragraaf 6. |
+| `voorbeelden/` | De voorbeeldcode, alleen voor syntax highlighting: niet gecompileerd of gerund. Hier woont alle code die in pagina's en dia's komt. |
+| `scripts/` | Rust-scripts: `regions.rs` (regions) en `print-qr.rs` (printfooter). Zie paragraaf 6. |
 | `theme/` | Firda-thema en de fonts (WOFF2 staan in git; mdBook neemt ze zelf mee). |
 | `docs/docent/` | Dit document. Niet op de site. |
 | `.agents/skills/` | De repo-skill voor agents. |
@@ -32,7 +32,7 @@ Het staat bewust **niet** op de studentensite: het ligt buiten `src/` en staat n
 
 ## 3. Code in losse bestanden, met regions
 
-De regel: **voorbeeldcode staat nooit inline in Markdown.** Elk codevoorbeeld staat in een bronbestand onder `voorbeelden/`. Pagina's en dia's laten alleen het stukje zien dat je met een *region* aanwijst. Zo komt dezelfde code in de handout en in het deck, kan de compiler hem controleren en loopt er niets uit elkaar.
+De regel: **voorbeeldcode staat nooit inline in Markdown.** Elk codevoorbeeld staat in een bronbestand onder `voorbeelden/`. Pagina's en dia's laten alleen het stukje zien dat je met een *region* aanwijst. Zo komt dezelfde code in de handout en in het deck en loopt er niets uit elkaar. De bestanden worden niet gecompileerd of gerund; ze zijn er voor de syntax highlighting. De include-check bewaakt wel dat elke verwijzing naar een region klopt.
 
 ### Regions markeren
 
@@ -120,7 +120,7 @@ De unittests van het script draai je met `mise run test-scripts`.
 
 1. Stem de inhoud af met Tess.
 2. Maak de map `src/reeksen/<reeks>/` met een `index.md` en de pagina's. Zet ze met de hand in `src/SUMMARY.md`. Ontbreekt een bestand, dan maakt mdBook het bij de build (`create-missing = true`; `mise run paginas`).
-3. Maak (of breid uit) het voorbeeldproject onder `voorbeelden/<reeks>/<project>/` en zet `#region`-markers om de stukjes die je laat zien. `mise run compile` moet blijven slagen.
+3. Maak (of breid uit) het voorbeeldproject onder `voorbeelden/<reeks>/<project>/` en zet `#region`-markers om de stukjes die je laat zien.
 4. Verwijs in de pagina met `{{#include …:naam}}` en in het deck met `<<< …#naam taal`. Zelfde region, geen kopie.
 5. Deck nodig? Zet het in `slides/<reeks>/<naam>.md` met `routerMode: hash` in de headmatter, en voeg een regel toe in de taak `decks` in `mise.toml` (kopieer de bestaande en pas naam en mappen aan). Zet het deck op `src/presentaties/index.md` en embed het op de pagina over het onderwerp met `<div class="deck-embed"><iframe src="…/slides/<reeks>/<naam>/index.html" title="…"></iframe></div>` (pad relatief aan de pagina).
 6. Draai `mise run build`. Kijk in `book/` en `book/slides/` of het fragment klopt, zonder markerregels en zonder lege blokken.

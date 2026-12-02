@@ -8,13 +8,12 @@ De site staat op <https://firda-sneek.github.io/software-developer/>. GitHub Pag
 
 ## Commando's
 
-Installeer tools met `mise install` (Java 21, Gradle, mdBook 0.5.4, Rust, rust-script en Node 26, dezelfde LTS als CI). Zet daarna eenmalig de git-hooks aan met `mise run hooks`. `mise run setup` zet die hooks ook aan en doet `npm ci` voor Slidev. Node komt uit mise, niet uit nvm of een globale installatie; de decktaken installeren de npm-pakketten zelf als `node_modules` ontbreekt.
+Installeer tools met `mise install` (mdBook 0.5.4, Rust en rust-script) en daarna `npm ci` voor de decks. Zet daarna eenmalig de pre-commit hook aan met `mise run setup`.
 
 | Task | Wat het doet |
 | --- | --- |
 | `mise run paginas` | Maakt ontbrekende Markdown-pagina's uit `src/SUMMARY.md` en bouwt de site |
-| `mise run compile` | Compileert de voorbeeldprojecten in `voorbeelden/` |
-| `mise run build` | Volledige lokale site: voorbeelden, include-check, mdBook, print-QR en decks |
+| `mise run build` | Volledige lokale site: include-check, mdBook, print-QR en decks |
 | `mise run qr` | Zet de printfooter met QR in de gebouwde HTML (`scripts/print-qr.rs`) |
 | `mise run decks` | Bouwt de sli.dev-decks naar `book/slides/` (roept `slidev build` direct aan; één regel per deck in `mise.toml`) |
 | `mise run slides [deck]` | Opent een deck live met de Slidev dev-server op <http://localhost:3030/> (standaard `slides/voorbeeld/dummy.md`) |
@@ -66,7 +65,7 @@ Include nooit een heel bestand uit `voorbeelden/`. Details, voorbeelden en foutm
 ## Niet aanraken
 
 - De check in `scripts/regions.rs` uitzetten of omzeilen om een kapotte verwijzing te verbergen. Los de verwijzing op.
-- Gegenereerde output: `book/`, `node_modules/`, `.gradle/`, `**/build/`.
+- Gegenereerde output: `book/`, `node_modules/`.
 - De deploy-job en de Pages-instellingen (alleen met ok van Sven).
 - Echte leerlinggegevens: nooit in de repo, testdata of screenshots. Alleen fictieve gegevens.
 - Nooit naar Eduarte schrijven.
