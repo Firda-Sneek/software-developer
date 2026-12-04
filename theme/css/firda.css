@@ -25,8 +25,16 @@
   --firda-font-kop: "Libertinus Serif", Constantia, Georgia, "Times New Roman", serif;
   --firda-font-tekst: "Work Sans", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
 
-  /* Breedte: vul de ruimte naast de sidebar, geen smalle kolom. */
-  --content-max-width: calc(100vw - var(--sidebar-width) - 6rem);
+  /* Breedte: vul de ruimte naast de sidebar, geen smalle kolom.
+     Onder 620 px staat de sidebar niet in de layout (mdBook schuift
+     hem dan over de inhoud); trek hem daar dus niet van de max-width af. */
+  --content-max-width: calc(100vw - 2rem);
+}
+
+@media only screen and (min-width: 620px) {
+  :root {
+    --content-max-width: calc(100vw - var(--sidebar-width) - 6rem);
+  }
 }
 
 /* ----- Firda licht (mdBook-thema "light") ----- */
