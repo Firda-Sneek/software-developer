@@ -285,6 +285,7 @@ body,
  * Gebruik: <div class="deck-embed"><iframe src="…/slides/<reeks>/<deck>/index.html" title="…"></iframe></div> */
 .deck-embed {
   position: relative;
+  box-sizing: border-box;
   width: 100%;
   aspect-ratio: 16 / 9;
   margin: 1em 0;
