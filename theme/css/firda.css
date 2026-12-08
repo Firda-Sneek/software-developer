@@ -29,6 +29,11 @@
      Onder 620 px staat de sidebar niet in de layout (mdBook schuift
      hem dan over de inhoud); trek hem daar dus niet van de max-width af. */
   --content-max-width: calc(100vw - 2rem);
+  box-sizing: border-box;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
 }
 
 @media only screen and (min-width: 620px) {
@@ -285,7 +290,6 @@ body,
  * Gebruik: <div class="deck-embed"><iframe src="…/slides/<reeks>/<deck>/index.html" title="…"></iframe></div> */
 .deck-embed {
   position: relative;
-  box-sizing: border-box;
   width: 100%;
   aspect-ratio: 16 / 9;
   margin: 1em 0;
