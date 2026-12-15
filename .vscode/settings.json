@@ -1,5 +1,9 @@
 {
   "tinymist.rootPath": "${workspaceFolder}",
   "tinymist.exportPdf": "never",
-  "tinymist.typstExtraArgs": ["--features=html,bundle"]
+  "tinymist.typstExtraArgs": [
+    "--features=html,bundle",
+    "--package-path=vendor/typst",
+    "--font-path=vendor/typst/local/firda-template/0.4.2/assets/fonts"
+  ]
 }

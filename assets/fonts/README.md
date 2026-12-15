@@ -1,6 +1,6 @@
 # Fonts
 
-Zelf gehost als WOFF2, gesubset op Latijn. Alle OpenType-features zijn behouden. De bestanden staan in git. De Typst-bouw zet ze in `out/fonts/`; `assets/site.css` verwijst daarnaar. De PDF gebruikt Libertinus uit Typst zelf, niet deze WOFF2-bestanden.
+Zelf gehost als WOFF2, gesubset op Latijn. Alle OpenType-features zijn behouden. De bestanden staan in git. De Typst-bouw zet ze in `out/fonts/`. `assets/css/firda.css` verwijst daarnaar met `../fonts/`, gerekend vanaf `out/css/`. De PDF gebruikt Work Sans uit de firda-template-release en Libertinus uit Typst zelf, niet deze WOFF2-bestanden.
 
 | Bestand | Bron | Licentie |
 |---|---|---|

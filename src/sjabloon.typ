@@ -2,6 +2,8 @@
 // Bij `typst compile --input bundel=1` slaat `toon` die preview over en
 // maakt `plaats` per pagina een HTML-bestand en een PDF.
 
+#import "@local/firda-template:0.4.2": firda-callout, firda-template
+
 #let site = toml("/site.toml")
 
 #let navigatie = (
@@ -25,6 +27,13 @@
   "LibertinusSerif-Regular.woff2",
 )
 
+// Volgorde is de cascade: basis, Firda, daarna alleen de documentatie-opbouw.
+#let stijlbladen = (
+  "css/basis.css",
+  "css/firda.css",
+  "css/documentatie.css",
+)
+
 // Relatief HTML-pad van de pagina `van` naar de pagina `doel` (pad zonder extensie).
 #let rel-naar(van, doel) = {
   let van-delen = van.split("/")
@@ -39,17 +48,18 @@
   "../" * omhoog + rest.join("/") + ".html"
 }
 
-#let nav-van(pad) = html.elem(
-  "nav",
+#let nav-lijst(pad) = html.elem(
+  "ul",
   navigatie
     .map(item => {
       let (doel, naam) = item
       let href = rel-naar(pad, doel)
-      if pad == doel {
+      let koppeling = if pad == doel {
         html.elem("a", attrs: (href: href, aria-current: "page"), naam)
       } else {
         link(href, naam)
       }
+      html.elem("li", koppeling)
     })
     .join(),
 )
@@ -62,45 +72,57 @@
       #html.elem("meta", attrs: (name: "viewport", content: "width=device-width, initial-scale=1"))
       #html.elem("meta", attrs: (name: "description", content: site.beschrijving))
       #html.elem("title", titel)
-      #html.elem("link", attrs: (rel: "stylesheet", href: wortel + "site.css"))
+      #for blad in stijlbladen {
+        html.elem("link", attrs: (rel: "stylesheet", href: wortel + blad))
+      }
     ]
     #html.elem("body")[
       #html.elem("header")[
         #html.elem("a", attrs: (href: rel-naar(pad, "index")))[
           #html.elem("img", attrs: (src: wortel + "firda-logo.svg", alt: "Firda"))
         ]
-        #html.elem("p", attrs: (class: "merk"))[
-          #link(rel-naar(pad, "index"))[#site.titel]
-        ]
-        #nav-van(pad)
-        #if met-pdf {
-          html.elem("p", attrs: (class: "pdf"))[
-            #link(pad.split("/").last() + ".pdf")[PDF]
-          ]
-        }
       ]
-      // Typst zet een heading in HTML een niveau lager. Zelf de tag kiezen
-      // houdt de paginatitel op h1 en de koppen daaronder op h2, h3, …
-      #html.elem("main")[
-        #show heading: it => html.elem("h" + str(it.level), it.body)
-        #heading(level: 1, titel)
-        #lichaam
+      #html.elem("div", attrs: (class: "docs"))[
+        #html.elem("nav", attrs: (aria-label: "Pagina's"))[
+          #html.elem("p")[
+            #link(rel-naar(pad, "index"))[#site.titel]
+          ]
+          #nav-lijst(pad)
+          #if met-pdf {
+            html.elem("p")[
+              #link(pad.split("/").last() + ".pdf")[PDF]
+            ]
+          }
+        ]
+        // Typst zet een heading in HTML een niveau lager. Zelf de tag kiezen
+        // houdt de paginatitel op h1 en de koppen daaronder op h2, h3, …
+        // Niet ook het HTML-sjabloon van firda-template: dat schuift nog een
+        // niveau op en zet er een firda-nr bij.
+        #html.elem("main")[
+          #show heading: it => html.elem("h" + str(it.level), it.body)
+          #heading(level: 1, titel)
+          #lichaam
+        ]
+      ]
+      #html.elem("footer")[
+        #html.elem("p", site.beschrijving)
       ]
     ]
   ]
 }
 
+// PDF via firda-template: logo, lettertypen, koppen en de paginanummer-driehoek.
+// Geen hoofdstukpagina en geen kopnummers: een sitepagina is geen leshoofdstuk.
+// Het template geldt alleen hier. Op de HTML-tak zou het de kopniveaus verschuiven.
 #let pdf-pagina(titel, lichaam) = [
-  #set document(title: titel, author: site.auteurs, description: site.beschrijving)
-  #set page(paper: "a4", margin: 2cm, numbering: "1")
-  #set text(lang: site.taal, size: 11pt, font: "Libertinus Serif")
-  #set par(leading: 0.75em)
-  #set heading(numbering: none)
-  #show heading.where(level: 1): set text(size: 20pt)
-  #show heading.where(level: 2): set text(size: 16pt)
-  #show link: set text(fill: rgb("#3a5757"))
+  #show: firda-template.with(
+    title: titel,
+    authors: site.auteurs,
+    lang: site.taal,
+    pagebreak-h1: false,
+    heading-numbering: none,
+  )
   #counter(heading).update(0)
-  #image("/assets/firda-logo.svg", width: 3.4cm, alt: "Firda")
   #heading(level: 1, titel)
   #lichaam
 ]
@@ -143,7 +165,9 @@
 }
 
 #let assets() = [
-  #asset("site.css", read("/assets/site.css", encoding: none))
+  #for blad in stijlbladen {
+    asset(blad, read("/assets/" + blad, encoding: none))
+  }
   #asset("firda-logo.svg", read("/assets/firda-logo.svg", encoding: none))
   #for naam in lettertypen {
     asset("fonts/" + naam, read("/assets/fonts/" + naam, encoding: none))
@@ -190,15 +214,6 @@
   }
 }
 
-#let noot(lichaam) = context {
-  if target() == "html" {
-    html.elem("aside", attrs: (class: "noot"), lichaam)
-  } else {
-    block(
-      inset: (left: 1em, y: 0.6em),
-      stroke: (left: 3pt + rgb("#3a5757")),
-      fill: rgb("#f2f5f3"),
-      lichaam,
-    )
-  }
-}
+// Kader. HTML: aside met data-type, zodat firda.css het label en de rand zet.
+// PDF: het kader van firda-template.
+#let noot(lichaam) = firda-callout(soort: "info", lichaam)

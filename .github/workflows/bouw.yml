@@ -18,7 +18,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Installeer mise-tools (typst, tinymist, rust, rust-script)
+      # firda-template 0.4.2 is een privé-release. De GITHUB_TOKEN van deze repo
+      # mag template.firda-typst niet lezen zolang de Actions-toegang daar op
+      # none staat. Zet die toegang voor deze repo aan, of geef een secret met leesrecht.
+      - name: Installeer mise-tools (typst, tinymist, rust, rust-script, firda-template)
         uses: jdx/mise-action@v5
         with:
           install: true
