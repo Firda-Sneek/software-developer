@@ -9,12 +9,13 @@ Het staat bewust niet op de studentensite: het ligt buiten `src/` en staat niet 
 | Map of bestand | Wat |
 | --- | --- |
 | `src/site.typ` | De paginalijst. Elke pagina krijgt een `plaats`-aanroep. Met de hand, zoals een inhoudsopgave. |
-| `src/sjabloon.typ` | Opmaak voor HTML en PDF, en de navigatie in de zijbalk. |
+| `src/boek.typ` | Dezelfde pagina's als één PDF, zonder de 404, in de volgorde van de zijbalk. |
+| `src/sjabloon.typ` | Opmaak voor HTML, de inhoudsopgave in de zijbalk, en de losse PDF-preview. |
 | `src/` | De pagina's, in Typst. |
 | `site.toml` | Titel, taal, auteurs en beschrijving. Typst leest dit bestand zelf. |
 | `voorbeelden/` | De voorbeeldcode. Een pagina leest een bestand met `raw(read(...))`. Niet gecompileerd of gerund. |
 | `assets/` | CSS (basis, Firda, documentatie), lettertypen, logo en foto's. |
-| `scripts/` | `git-hooks.rs` en `vendor-releases.rs` (die laatste ongewijzigd overnemen). |
+| `scripts/` | `git-hooks.rs`, `zoekindex.rs` en `vendor-releases.rs` (die laatste ongewijzigd overnemen). |
 | `vendor/` | Gekopieerde release van firda-template. Niet committen. |
 | `docs/docent/` | Dit document. Niet op de site. |
 | `.agents/skills/` | De repo-skill voor agents. |
@@ -36,11 +37,13 @@ Het staat bewust niet op de studentensite: het ligt buiten `src/` en staat niet 
 
 ## 3. Site en PDF uit dezelfde tekst
 
-Typst compileert `src/site.typ` als bundle (`--format bundle --features bundle,html`). Per pagina schrijft dat een `.html` en een `.pdf` naar `out/`. De tekst staat één keer in het paginabestand. `src/sjabloon.typ` kiest de opmaak.
+Typst compileert `src/site.typ` als bundle (`--format bundle --features bundle,html`). Per pagina schrijft dat een `.html` naar `out/`. De tekst staat één keer in het paginabestand. Een tweede compilatie, `src/boek.typ`, schrijft `out/software-developer.pdf`: alle pagina's behalve de 404, in de volgorde van de zijbalk, elk hoofdstuk op een nieuwe pagina, met een inhoudsopgave vooraan. Twee compilaties, omdat een label in één compilatie maar één keer mag bestaan. `src/sjabloon.typ` kiest de opmaak.
 
-De HTML heeft drie lagen, in deze volgorde: `css/basis.css`, `css/firda.css` (de algemene Firda-CSS: kleuren, lettertypen, semantische elementen) en `css/documentatie.css` (alleen de opbouw van een documentatiewebsite, een zijbalk naast de inhoud). De documentatielaag zet geen kleuren of lettertypen. De header houdt het Firda-logo met de jade driehoek; de paginalijst staat in `nav > ul > li`, met `aria-current` op de huidige pagina. Geen `<main data-nummering>`: de HTML-tak gebruikt het template niet, en een nummering erbovenop zou dubbele nummers geven.
+De HTML heeft drie lagen, in deze volgorde: `css/basis.css`, `css/firda.css` (de algemene Firda-CSS: kleuren, lettertypen, semantische elementen) en `css/documentatie.css` (alleen de opbouw: inhoudsopgave links, de pagina, koppen van deze pagina rechts, zoekveld in de kop). De documentatielaag zet geen kleuren of lettertypen. De header houdt het Firda-logo met de jade driehoek als eerste kind; het zoekveld is het tweede. De inhoudsopgave staat in `nav > ul > li`, met `aria-current` op de huidige pagina. Groepen zonder eigen pagina (Jaren, Reeksen) zijn een `span`. Kinderen staan open als de huidige pagina in die tak zit. Geen `<main data-nummering>`: de HTML-tak gebruikt het template niet, en een nummering erbovenop zou dubbele nummers geven.
 
-De PDF gebruikt `@local/firda-template` 0.4.2, alleen in de PDF-tak. `pagebreak-h1` staat uit en de koppen zijn niet genummerd, omdat een sitepagina geen leshoofdstuk is. Het logo en de paginanummer-driehoek komen uit het template. Work Sans komt uit de release (`--font-path`). Koppen vallen terug op Libertinus, hetzelfde als de website. Zet `firda-systeemfonts` niet standaard aan: op Windows wordt de kop dan Constantia en wijkt de PDF af van de site. Larken zet je zelf aan met `FIRDA_FONT_PATH` en `FIRDA_LARKEN=1`.
+Zoeken is statisch. Na de compilatie leest `scripts/zoekindex.rs` de HTML en schrijft `out/zoekindex.json`. `zoek.js` filtert die lijst in de browser. Geen server. `mise run bekijk` bouwt alleen de HTML opnieuw; de index ververst bij `mise run bouw`.
+
+De gebundelde PDF gebruikt `@local/firda-template` 0.4.2. De koppen zijn genummerd (`1.`) en elk hoofdstuk begint op een nieuwe pagina; `pagebreak-h1` staat uit zodat de inhoudsopgave niet op een lege eerste pagina belandt. Een losse Tinymist-preview van één pagina gebruikt het template ook, maar zonder kopnummers en zonder hoofdstukpagina. Het logo en de paginanummer-driehoek komen uit het template. Work Sans komt uit de release (`--font-path`). Koppen vallen terug op Libertinus, hetzelfde als de website. Zet `firda-systeemfonts` niet standaard aan: op Windows wordt de kop dan Constantia en wijkt de PDF af van de site. Larken zet je zelf aan met `FIRDA_FONT_PATH` en `FIRDA_LARKEN=1`.
 
 `mise install` haalt firda-template 0.4.2 op als GitHub-release en `scripts/vendor-releases.rs` zet die in `vendor/typst/local/firda-template/0.4.2/`. De versie in dat pad en in de import moet dezelfde zijn als in `mise.toml`. De CSS is een kopie uit template.firda-css (commit `baa7d912a2edce3b14edc6b8ddd052eb7278a3e8`), omdat release 0.1.0 geen bestanden heeft. Een pin via mise hoort bij issue #45, niet hier.
 
@@ -59,18 +62,18 @@ Een pagina ziet er zo uit:
 #toon(titel, inhoud, "jaren/sd1")
 ```
 
-`toon` rendert de pagina als je haar los opent, zodat Tinymist een PDF-preview kan maken. `mise run bouw` zet `--input bundel=1`; dan slaat `toon` die preview over en maakt `plaats` in `src/site.typ` de bestanden.
+`toon` rendert de pagina als je haar los opent, zodat Tinymist een PDF-preview kan maken. `mise run bouw` zet `--input bundel=1`; dan slaat `toon` die preview over en maakt `plaats` in `src/site.typ` het HTML-bestand. Dezelfde vlag op `src/boek.typ` houdt die preview ook uit de gebundelde PDF.
 
 Tinymist is de taalserver (highlighting, preview, opmaak). De site bouw je met `mise run bouw` of `mise run bekijk`, niet met een export-knop van de editor. `.vscode/settings.json` zet de features aan en pint geen entrypoint: de documentatie van Tinymist zegt dat een vast entrypoint de diagnostiek in andere bestanden weghaalt.
 
-Links naar een andere pagina gaan via `naar`, relatief en zonder extensie. Het sjabloon zet er `.html` of `.pdf` achter, afhankelijk van de export.
+Links naar een andere pagina gaan via `naar`, relatief en zonder extensie. In HTML komt er `.html` achter. In de gebundelde PDF wordt het een label in dat ene document (`--input boek=1`). In een losse preview blijft het een verwijzing naar het `.pdf`-bestand van die pagina.
 
 ```typst
 #naar("projectplan")[het projectplan]
 #naar("projectplan#pp-planning")[de planning]
 ```
 
-Een kop waarnaar je verwijst maak je met `kop`, zodat het anker in HTML een id is en in de PDF een label. Gewone koppen zijn `==` en `===`.
+Een kop waarnaar je verwijst maak je met `kop`, zodat het anker in HTML een id is en in de PDF een label. Die koppen (niveau 2 en 3) komen in de rechterkolom "Op deze pagina". Gewone koppen zijn `==` en `===`; die staan daar niet.
 
 Voorbeeldcode staat in `voorbeelden/` en komt de pagina in met `raw(read("/voorbeelden/…"), lang: "kotlin", block: true)`. Het hele bestand, geen fragmenten en geen markers.
 
@@ -88,15 +91,15 @@ De unittests van het script draai je met `mise run test-scripts`.
 2. Maak `src/…/naam.typ` met `titel`, `inhoud` en `toon`. Het derde argument van `toon` is het pad zonder extensie, bijvoorbeeld `jaren/sd1`.
 3. Importeer het bestand in `src/site.typ` en roep `plaats` aan met hetzelfde pad. Zonder `plaats` komt de pagina niet in de bouw.
 4. Link ernaartoe vanaf de pagina waar ze bij hoort, met `naar`.
-5. Is het een nieuwe sectie in het menu? Zet haar ook in `navigatie` in `src/sjabloon.typ`.
-6. Draai `mise run bouw`. Kijk in `out/` of de HTML en de PDF er staan.
+5. Zet haar op dezelfde plek in `inhoudsopgave` in `src/sjabloon.typ` en als `hoofdstuk` in `src/boek.typ`. Zonder die twee staat ze niet in de zijbalk en niet in de PDF.
+6. Draai `mise run bouw`. Kijk of `out/…html` er staat, of `out/software-developer.pdf` de pagina bevat, en of `out/zoekindex.json` de titel noemt.
 
 ## 6. Zo dicht mogelijk bij gewone Typst
 
 - De paginalijst is `src/site.typ`, met de hand. Geen generator. Typst kan een import niet uit een string laten komen.
 - Config die geen pagina is, staat in `site.toml`. Typst leest TOML zelf. Geen PKL en geen tussenstap.
 - Lettertypen voor de site zijn de WOFF2-bestanden in `assets/fonts/`. De CSS verwijst daarnaar. Herkomst en SHA-256's staan in `assets/fonts/README.md`.
-- Eigen tooling is er alleen voor wat git niet zelf afdwingt: `scripts/git-hooks.rs`.
+- Eigen tooling is er alleen voor wat Typst niet zelf schrijft: `scripts/git-hooks.rs` en `scripts/zoekindex.rs`.
 - Geen Go, geen Python, geen Node.
 
 ## 7. Als er iets misgaat

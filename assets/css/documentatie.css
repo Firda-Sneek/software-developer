@@ -5,6 +5,40 @@
  * Hier zit main in de zijbalk-rij, dus die regel geldt daar niet.
  */
 
+body > header > form.zoek {
+  position: relative;
+  flex: 1 1 12rem;
+  max-width: 22rem;
+  margin: 0 0 0 auto;
+}
+
+body > header > form.zoek input {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+body > header > form.zoek .zoek-resultaten {
+  position: absolute;
+  z-index: 2;
+  inset: 100% 0 auto 0;
+  margin: 0;
+  padding: 0.35rem 0;
+  list-style: none;
+  background: var(--pico-background-color);
+  border: 2px solid var(--firda-lijn);
+}
+
+body > header > form.zoek .zoek-resultaten li {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+body > header > form.zoek .zoek-resultaten a,
+body > header > form.zoek .zoek-resultaten li {
+  padding: 0.25rem 0.7rem;
+}
+
 body > .docs {
   flex: 1 0 auto;
   display: flex;
@@ -18,7 +52,19 @@ body > .docs > nav {
   flex-direction: column;
   align-items: stretch;
   justify-content: flex-start;
+  order: 1;
   padding: var(--pico-spacing);
+}
+
+body > .docs > aside.op-deze-pagina {
+  order: 2;
+  padding: 0 var(--pico-spacing) var(--pico-spacing);
+}
+
+body > .docs > main {
+  order: 3;
+  min-width: 0;
+  padding: 0 var(--pico-spacing) calc(var(--pico-spacing) * 2);
 }
 
 body > .docs > nav > p:first-child {
@@ -28,6 +74,11 @@ body > .docs > nav > p:first-child {
   margin: 0 0 var(--pico-spacing);
 }
 
+body > .docs > nav .groep {
+  font-family: var(--firda-font-kop);
+  font-size: 1.05rem;
+}
+
 body > .docs > nav ul {
   display: flex;
   flex-direction: column;
@@ -35,6 +86,11 @@ body > .docs > nav ul {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+body > .docs > nav ul ul {
+  margin-top: 0.2rem;
+  padding-inline-start: 0.9rem;
 }
 
 body > .docs > nav li {
@@ -50,14 +106,73 @@ body > .docs > nav li :where(a) {
   padding: 0;
 }
 
-body > .docs > nav > p:first-child + ul + p {
+body > .docs > nav .download {
   margin-top: var(--pico-spacing);
   margin-bottom: 0;
 }
 
-body > .docs > main {
-  min-width: 0;
-  padding: 0 var(--pico-spacing) calc(var(--pico-spacing) * 2);
+.kruimels {
+  font-size: 0.875rem;
+  margin: 0 0 var(--pico-spacing);
+}
+
+.kruimels ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.kruimels li {
+  display: inline;
+  margin: 0;
+  padding: 0;
+}
+
+.kruimels li + li::before {
+  content: "/";
+  margin: 0 0.35rem;
+  color: var(--firda-gedempt);
+}
+
+.pagina-einde {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: calc(var(--pico-spacing) * 2);
+  padding-top: var(--pico-spacing);
+  border-top: 2px solid var(--firda-lijn);
+}
+
+.pagina-einde a {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.pagina-einde a[rel="next"] {
+  margin-left: auto;
+  text-align: end;
+}
+
+body > .docs > aside.op-deze-pagina ul {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+body > .docs > aside.op-deze-pagina li {
+  display: block;
+  margin: 0 0 0.35rem;
+  padding: 0;
+}
+
+body > .docs > aside.op-deze-pagina li[data-niveau="3"] {
+  padding-inline-start: 0.9rem;
 }
 
 main p.bijschrift {
@@ -70,33 +185,71 @@ main p.bijschrift {
 
 @media (min-width: 768px) {
   body > .docs {
-    flex-direction: row;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: 16rem minmax(0, 46rem);
+    justify-content: start;
+    align-items: start;
   }
 
   body > .docs > nav {
     position: sticky;
     top: 0;
-    flex: 0 0 16rem;
+    grid-column: 1;
+    grid-row: 1 / span 2;
     width: 16rem;
     max-height: 100vh;
     overflow: auto;
     border-inline-end: 2px solid var(--firda-lijn);
   }
 
+  body > .docs > aside.op-deze-pagina {
+    grid-column: 2;
+    grid-row: 1;
+    padding-top: var(--pico-spacing);
+  }
+
   body > .docs > main {
-    flex: 1 1 auto;
+    grid-column: 2;
+    grid-row: 2;
     max-width: 46rem;
   }
 }
 
-@media print {
+@media (min-width: 1100px) {
   body > .docs {
-    display: block;
+    grid-template-columns: 16rem minmax(0, 46rem) minmax(12rem, 16rem);
   }
 
   body > .docs > nav {
+    grid-row: 1;
+  }
+
+  body > .docs > main {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  body > .docs > aside.op-deze-pagina {
+    position: sticky;
+    top: 0;
+    grid-column: 3;
+    grid-row: 1;
+    max-height: 100vh;
+    overflow: auto;
+  }
+}
+
+@media print {
+  body > header > form.zoek,
+  body > .docs > nav,
+  body > .docs > aside,
+  .kruimels,
+  .pagina-einde {
     display: none;
+  }
+
+  body > .docs {
+    display: block;
   }
 
   body > .docs > main {

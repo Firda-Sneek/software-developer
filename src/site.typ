@@ -1,4 +1,5 @@
 // Inhoudsopgave van de site. Een nieuwe pagina: importeer haar hier en roep `plaats` aan.
+// De zijbalk en de PDF-hoofdstukken staan in `sjabloon.typ` en `boek.typ`.
 #import "/src/sjabloon.typ": assets, plaats
 #import "index.typ": titel as titel-start, inhoud as inhoud-start
 #import "404.typ": titel as titel-404, inhoud as inhoud-404
@@ -21,7 +22,7 @@
 
 #assets()
 #plaats("index", titel-start, inhoud-start)
-#plaats("404", titel-404, inhoud-404, met-pdf: false)
+#plaats("404", titel-404, inhoud-404)
 #plaats("jaren/sd1", titel-sd1, inhoud-sd1)
 #plaats("jaren/sd2", titel-sd2, inhoud-sd2)
 #plaats("reeksen/voorbeeld/index", titel-voorbeeld, inhoud-voorbeeld)

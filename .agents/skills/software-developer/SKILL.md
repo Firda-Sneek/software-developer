@@ -19,8 +19,8 @@ Stappenplan voor terugkerend werk in deze repo. De uitleg en de reden achter de 
 
 1. Maak `src/…/naam.typ` met `titel`, `inhoud` en `#toon(titel, inhoud, "pad/zonder-extensie")`. Geen Markdown.
    Afbeeldingen gaan in `assets/` (pad vanaf de repowortel, bijvoorbeeld `/assets/foto.jpg`), met herkomst en licentie in `assets/README.md`.
-2. Importeer de pagina in `src/site.typ` en roep `plaats` aan met hetzelfde pad. Een sectie in het menu zet je ook in `navigatie` in `src/sjabloon.typ`.
-3. `mise run bouw` en kijk of `out/pad.html` en `out/pad.pdf` er staan.
+2. Importeer de pagina in `src/site.typ` en roep `plaats` aan met hetzelfde pad. Zet haar ook in `inhoudsopgave` in `src/sjabloon.typ` en als `hoofdstuk` in `src/boek.typ`. De 404 hoort niet in die twee.
+3. `mise run bouw` en kijk of `out/pad.html` er staat. De site levert één PDF, `out/software-developer.pdf`, en een zoekindex `out/zoekindex.json`.
 
 ## Workflow B: voorbeeldcode in een pagina
 
