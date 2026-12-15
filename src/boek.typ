@@ -2,7 +2,7 @@
 // Los van de HTML-bundle: een label mag in één compilatie maar één keer bestaan.
 // `--input bundel=1` zet `toon` uit, zodat een geïmporteerde pagina niet nog
 // een keer zichzelf zet. `--input boek=1` laat `naar` naar labels verwijzen.
-#import "@local/firda-template:0.4.2": firda-template
+#import "@local/firda-template:0.4.2": firda-document
 #import "/src/sjabloon.typ": hoofdstuk, site
 #import "index.typ": titel as titel-start, inhoud as inhoud-start
 #import "jaren/sd1.typ": titel as titel-sd1, inhoud as inhoud-sd1
@@ -22,15 +22,19 @@
 #import "presentaties/index.typ": titel as titel-pres, inhoud as inhoud-pres
 #import "projectopdrachten/index.typ": titel as titel-opdr, inhoud as inhoud-opdr
 
-#show: firda-template.with(
+// Cover uit firda-document. De eigen inhoudsopgave staat uit: die zou elke
+// h3 meenemen en de titel als hoofdstuk nummeren. Diepte 2 houden we zelf.
+#show: firda-document.with(
   title: site.titel,
+  subtitle: site.beschrijving,
   authors: site.auteurs,
   lang: site.taal,
+  cover: true,
+  outline: false,
   pagebreak-h1: false,
   heading-numbering: "1.",
 )
 
-// De inhoudsopgave zelf telt niet mee als hoofdstuk.
 #[
   #set heading(numbering: none)
   #outline(title: [Inhoudsopgave], depth: 2)
