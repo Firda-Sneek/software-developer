@@ -1,6 +1,5 @@
-# Build output
-book/
-node_modules/
+# Bouw
+out/
 
 # Editor / OS
 .idea/
