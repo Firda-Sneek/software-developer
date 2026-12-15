@@ -1,0 +1,692 @@
+/*!
+ * template.firda-css – Firda-huisstijl voor classless HTML, bovenop Pico CSS v2.1.1 (classless)
+ * Auteur: Sven Imholz – MIT-licentie (zie LICENSE)
+ * Gebaseerd op firda-template v0.3.1 (Typst): template.typ en docs/huisstijl.md
+ * Gebruik: eerst vendor/pico/pico.classless.min.css, daarna dit bestand.
+ */
+
+/* ==========================================================================
+   1. Lettertypes (zelf gehost, SIL OFL 1.1, zie fonts/)
+   Work Sans: lopende tekst en tussenkopjes (huisstijl).
+   Libertinus Serif: titel, hoofdkoppen en quotes; dezelfde fallback als het
+   Typst-template gebruikt zolang Larken (commercieel) er niet is.
+   ========================================================================== */
+@font-face { font-family: "Work Sans"; font-style: normal; font-weight: 300; font-display: swap; src: url("../fonts/WorkSans-Light.woff2") format("woff2"); }
+@font-face { font-family: "Work Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/WorkSans-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Work Sans"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/WorkSans-Italic.woff2") format("woff2"); }
+@font-face { font-family: "Work Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/WorkSans-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Work Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/WorkSans-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Work Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/WorkSans-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Work Sans"; font-style: italic; font-weight: 700; font-display: swap; src: url("../fonts/WorkSans-BoldItalic.woff2") format("woff2"); }
+@font-face { font-family: "Libertinus Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/LibertinusSerif-Regular.woff2") format("woff2"); }
+
+/* ==========================================================================
+   2. Huisstijlkleuren en vaste waarden (bron: template.typ, regels 13-20)
+   ========================================================================== */
+:root {
+  --firda-leisteen-groen: #3a5757;
+  --firda-morgendauw-blauw: #95cdea;
+  --firda-levendig-geel: #ffcd00;
+  --firda-kei-grijs: #7e9e9b;      /* alleen vlak/decoratie */
+  --firda-jade-grijsgroen: #bccec2; /* nooit als tekstkleur */
+  --firda-wit: #ffffff;
+  --firda-zowat-zwart: #3c3c3c;
+
+  /* Lettertypes. Larken toevoegen (alleen met eigen webfontlicentie):
+     :root { --firda-font-kop: "Larken", var(--firda-font-kop-standaard); } */
+  --firda-font-kop-standaard: "Libertinus Serif", Constantia, Georgia, "Times New Roman", serif;
+  --firda-font-kop: var(--firda-font-kop-standaard);
+  --firda-font-tekst: "Work Sans", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+
+  /* Logo linksboven; de driehoek erachter volgt de 60°-geometrie uit template.typ */
+  --firda-logo-breedte: clamp(9rem, 7rem + 9vw, 15rem);
+  --firda-paginanummer-breedte: 2.25rem; /* driehoek rechtsonder (hoogte = breedte x √3) */
+  --firda-schuin: 0.577; /* 1/√3: horizontale verschuiving per eenheid hoogte bij 60° */
+  --firda-focus-breedte: 3px;
+
+  /* Pico: vorm en maat */
+  --pico-font-family-sans-serif: var(--firda-font-tekst);
+  --pico-font-family: var(--firda-font-tekst);
+  --pico-line-height: 1.6;
+  --pico-border-radius: 0;          /* huisstijl: hoekig, geen afgeronde vlakken */
+  --pico-outline-width: var(--firda-focus-breedte);
+  --pico-spacing: 1rem;
+  --pico-typography-spacing-vertical: 1.2rem; /* par spacing 1.2em in Typst */
+  --pico-font-size: 100%;
+}
+@media (min-width: 576px)  { :root { --pico-font-size: 103%; } }
+@media (min-width: 768px)  { :root { --pico-font-size: 106.25%; } }
+@media (min-width: 1024px) { :root { --pico-font-size: 109%; } }
+@media (min-width: 1280px) { :root { --pico-font-size: 112.5%; } }
+@media (min-width: 1536px) { :root { --pico-font-size: 112.5%; } }
+
+/* ==========================================================================
+   3. Licht thema (standaard)
+   Selectors gelijk aan Pico, zodat deze laag wint.
+   ========================================================================== */
+[data-theme=light],
+:root:not([data-theme=dark]) {
+  color-scheme: light;
+  --firda-achtergrond: #ffffff;
+  --firda-tekst: var(--firda-zowat-zwart);
+  --firda-kop: var(--firda-zowat-zwart);
+  --firda-accent: var(--firda-leisteen-groen);       /* tussenkopjes, links, quotes */
+  --firda-accent-hover: #2c4545;
+  --firda-gedempt: #555555;                            /* bijschriften, footer (7,5:1) */
+  --firda-lijn: var(--firda-jade-grijsgroen);          /* decoratieve lijnen */
+  --firda-rand-ui: #6b8a87;                            /* invoervelden (3,7:1, WCAG 1.4.11) */
+  --firda-driehoek: var(--firda-jade-grijsgroen);
+  --firda-paginanummer: var(--firda-leisteen-groen);
+  --firda-logo-filter: none;
+  --firda-focus: var(--firda-leisteen-groen);
+  --firda-tabel-kop: var(--firda-jade-grijsgroen);
+  --firda-tabel-kop-tekst: var(--firda-zowat-zwart);
+  --firda-tabel-kolom: #d7e2da;                        /* jade 40% lichter (Typst) */
+  --firda-tabel-zebra: #f2f5f3;                        /* jade 80% lichter (Typst) */
+  --firda-code-bg: #f2f5f3;
+  --firda-callout-bg: #f2f5f3;
+  --firda-callout-tip-bg: #dff0f9;                     /* morgendauw 70% lichter */
+  --firda-callout-waarschuwing-bg: #fff2bf;            /* geel 75% lichter */
+  --firda-callout-docent-bg: #ffeb99;                  /* geel 60% lichter (docentblad) */
+  --firda-label: var(--firda-leisteen-groen);
+  --firda-callout-rand-standaard: var(--firda-leisteen-groen);
+  --firda-knop: var(--firda-leisteen-groen);
+  --firda-knop-hover: #2c4545;
+  --firda-knop-tekst: #ffffff;
+  --firda-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%233a5757' stroke-width='2.5' stroke-linecap='square'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+  --pico-background-color: var(--firda-achtergrond);
+  --pico-color: var(--firda-tekst);
+  --pico-text-selection-color: rgba(149, 205, 234, 0.45);
+  --pico-muted-color: var(--firda-gedempt);
+  --pico-muted-border-color: var(--firda-lijn);
+  --pico-primary: var(--firda-accent);
+  --pico-primary-background: var(--firda-knop);
+  --pico-primary-border: var(--firda-knop);
+  --pico-primary-underline: rgba(58, 87, 87, 0.6);
+  --pico-primary-hover: var(--firda-accent-hover);
+  --pico-primary-hover-background: var(--firda-knop-hover);
+  --pico-primary-hover-border: var(--firda-knop-hover);
+  --pico-primary-hover-underline: var(--firda-accent-hover);
+  --pico-primary-focus: var(--firda-focus);
+  --pico-primary-inverse: var(--firda-knop-tekst);
+  --pico-secondary: var(--firda-zowat-zwart);
+  --pico-secondary-background: var(--firda-zowat-zwart);
+  --pico-secondary-border: var(--firda-zowat-zwart);
+  --pico-secondary-hover: #222222;
+  --pico-secondary-hover-background: #222222;
+  --pico-secondary-hover-border: #222222;
+  --pico-secondary-focus: var(--firda-focus);
+  --pico-secondary-inverse: #ffffff;
+  --pico-contrast: var(--firda-zowat-zwart);
+  --pico-contrast-background: var(--firda-zowat-zwart);
+  --pico-contrast-inverse: #ffffff;
+  --pico-h1-color: var(--firda-kop);
+  --pico-h2-color: var(--firda-kop);
+  --pico-h3-color: var(--firda-accent);
+  --pico-h4-color: var(--firda-accent);
+  --pico-h5-color: var(--firda-accent);
+  --pico-h6-color: var(--firda-accent);
+  --pico-mark-background-color: var(--firda-levendig-geel);
+  --pico-mark-color: var(--firda-zowat-zwart);
+  --pico-blockquote-border-color: var(--firda-lijn);
+  --pico-blockquote-footer-color: var(--firda-gedempt);
+  --pico-table-border-color: transparent;
+  --pico-table-row-stripped-background-color: var(--firda-tabel-zebra);
+  --pico-code-background-color: var(--firda-code-bg);
+  --pico-code-color: var(--firda-tekst);
+  --pico-code-kbd-background-color: var(--firda-zowat-zwart);
+  --pico-code-kbd-color: #ffffff;
+  --pico-form-element-background-color: #ffffff;
+  --pico-form-element-selected-background-color: var(--firda-tabel-kolom);
+  --pico-form-element-border-color: var(--firda-rand-ui);
+  --pico-form-element-color: var(--firda-tekst);
+  --pico-form-element-placeholder-color: var(--firda-gedempt);
+  --pico-form-element-active-background-color: #ffffff;
+  --pico-form-element-active-border-color: var(--firda-accent);
+  --pico-form-element-focus-color: var(--firda-focus);
+  --pico-switch-background-color: var(--firda-rand-ui);
+  --pico-range-thumb-color: var(--firda-leisteen-groen);
+  --pico-accordion-border-color: var(--firda-lijn);
+  --pico-accordion-active-summary-color: var(--firda-accent-hover);
+  --pico-accordion-close-summary-color: var(--firda-accent);
+  --pico-accordion-open-summary-color: var(--firda-accent);
+  --pico-card-sectioning-background-color: var(--firda-tabel-zebra);
+  --pico-progress-color: var(--firda-leisteen-groen);
+  --pico-icon-chevron: var(--firda-chevron);
+}
+
+/* ==========================================================================
+   4. Donker thema (optioneel: volgt prefers-color-scheme, of data-theme="dark")
+   Achtergrond: een donkere tint van leisteen groen. Accent: morgendauw blauw.
+   ========================================================================== */
+@media only screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --firda-achtergrond: #1b2626;
+    --firda-tekst: #f2f5f3;
+    --firda-kop: #f2f5f3;
+    --firda-accent: var(--firda-morgendauw-blauw);
+    --firda-accent-hover: #c4e4f4;
+    --firda-gedempt: #c9d6d0;
+    --firda-lijn: #3a5757;
+    --firda-rand-ui: var(--firda-kei-grijs);
+    --firda-driehoek: var(--firda-leisteen-groen);
+    --firda-paginanummer: var(--firda-leisteen-groen);
+    --firda-logo-filter: brightness(0) invert(1);
+    --firda-focus: var(--firda-levendig-geel);
+    --firda-tabel-kop: var(--firda-leisteen-groen);
+    --firda-tabel-kop-tekst: #ffffff;
+    --firda-tabel-kolom: #2a3b3b;
+    --firda-tabel-zebra: #223030;
+    --firda-code-bg: #243232;
+    --firda-callout-bg: #243232;
+    --firda-callout-tip-bg: #1f3540;
+    --firda-callout-waarschuwing-bg: #3a3320;
+    --firda-callout-docent-bg: #3a3320;
+    --firda-label: var(--firda-morgendauw-blauw);
+    --firda-callout-rand-standaard: var(--firda-kei-grijs);
+    --firda-knop: var(--firda-morgendauw-blauw);
+    --firda-knop-hover: #c4e4f4;
+    --firda-knop-tekst: #1b2626;
+    --firda-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2395cdea' stroke-width='2.5' stroke-linecap='square'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    --pico-text-selection-color: rgba(149, 205, 234, 0.3);
+    --pico-primary-underline: rgba(149, 205, 234, 0.6);
+    --pico-secondary: #f2f5f3;
+    --pico-secondary-background: #f2f5f3;
+    --pico-secondary-border: #f2f5f3;
+    --pico-secondary-hover: #ffffff;
+    --pico-secondary-hover-background: #ffffff;
+    --pico-secondary-hover-border: #ffffff;
+    --pico-secondary-inverse: #1b2626;
+    --pico-code-kbd-background-color: #f2f5f3;
+    --pico-code-kbd-color: #1b2626;
+    --pico-form-element-background-color: #1f2c2c;
+    --pico-form-element-active-background-color: #1f2c2c;
+    --pico-card-background-color: #1f2c2c;
+  }
+}
+[data-theme=dark] {
+  color-scheme: dark;
+  --firda-achtergrond: #1b2626;
+  --firda-tekst: #f2f5f3;
+  --firda-kop: #f2f5f3;
+  --firda-accent: var(--firda-morgendauw-blauw);
+  --firda-accent-hover: #c4e4f4;
+  --firda-gedempt: #c9d6d0;
+  --firda-lijn: #3a5757;
+  --firda-rand-ui: var(--firda-kei-grijs);
+  --firda-driehoek: var(--firda-leisteen-groen);
+  --firda-paginanummer: var(--firda-leisteen-groen);
+  --firda-logo-filter: brightness(0) invert(1);
+  --firda-focus: var(--firda-levendig-geel);
+  --firda-tabel-kop: var(--firda-leisteen-groen);
+  --firda-tabel-kop-tekst: #ffffff;
+  --firda-tabel-kolom: #2a3b3b;
+  --firda-tabel-zebra: #223030;
+  --firda-code-bg: #243232;
+  --firda-callout-bg: #243232;
+  --firda-callout-tip-bg: #1f3540;
+  --firda-callout-waarschuwing-bg: #3a3320;
+  --firda-callout-docent-bg: #3a3320;
+  --firda-label: var(--firda-morgendauw-blauw);
+  --firda-callout-rand-standaard: var(--firda-kei-grijs);
+  --firda-knop: var(--firda-morgendauw-blauw);
+  --firda-knop-hover: #c4e4f4;
+  --firda-knop-tekst: #1b2626;
+  --firda-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2395cdea' stroke-width='2.5' stroke-linecap='square'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  --pico-text-selection-color: rgba(149, 205, 234, 0.3);
+  --pico-primary-underline: rgba(149, 205, 234, 0.6);
+  --pico-secondary: #f2f5f3;
+  --pico-secondary-background: #f2f5f3;
+  --pico-secondary-border: #f2f5f3;
+  --pico-secondary-hover: #ffffff;
+  --pico-secondary-hover-background: #ffffff;
+  --pico-secondary-hover-border: #ffffff;
+  --pico-secondary-inverse: #1b2626;
+  --pico-code-kbd-background-color: #f2f5f3;
+  --pico-code-kbd-color: #1b2626;
+  --pico-form-element-background-color: #1f2c2c;
+  --pico-form-element-active-background-color: #1f2c2c;
+  --pico-card-background-color: #1f2c2c;
+}
+/* Pico zet deze waarden per thema opnieuw; daarom hier nog eens, na de thema's */
+[data-theme],
+:root {
+  --pico-background-color: var(--firda-achtergrond);
+  --pico-color: var(--firda-tekst);
+  --pico-muted-color: var(--firda-gedempt);
+  --pico-muted-border-color: var(--firda-lijn);
+  --pico-primary: var(--firda-accent);
+  --pico-primary-background: var(--firda-knop);
+  --pico-primary-border: var(--firda-knop);
+  --pico-primary-hover: var(--firda-accent-hover);
+  --pico-primary-hover-background: var(--firda-knop-hover);
+  --pico-primary-hover-border: var(--firda-knop-hover);
+  --pico-primary-hover-underline: var(--firda-accent-hover);
+  --pico-primary-focus: var(--firda-focus);
+  --pico-primary-inverse: var(--firda-knop-tekst);
+  --pico-h1-color: var(--firda-kop);
+  --pico-h2-color: var(--firda-kop);
+  --pico-h3-color: var(--firda-accent);
+  --pico-h4-color: var(--firda-accent);
+  --pico-h5-color: var(--firda-accent);
+  --pico-h6-color: var(--firda-accent);
+  --pico-code-background-color: var(--firda-code-bg);
+  --pico-code-color: var(--firda-tekst);
+  --pico-form-element-border-color: var(--firda-rand-ui);
+  --pico-form-element-color: var(--firda-tekst);
+  --pico-form-element-placeholder-color: var(--firda-gedempt);
+  --pico-form-element-active-border-color: var(--firda-accent);
+  --pico-form-element-focus-color: var(--firda-focus);
+  --pico-accordion-close-summary-color: var(--firda-accent);
+  --pico-accordion-open-summary-color: var(--firda-accent);
+  --pico-accordion-active-summary-color: var(--firda-accent-hover);
+  --pico-icon-chevron: var(--firda-chevron);
+  --pico-switch-background-color: var(--firda-rand-ui);
+}
+
+/* ==========================================================================
+   5. Pagina-opbouw: header met logo en driehoek, main, footer met driehoek
+   ========================================================================== */
+body {
+  position: relative;
+  overflow-x: clip;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+body > main { flex: 1 0 auto; }
+
+@media (min-width: 768px) {
+  body > main,
+  body > footer { max-width: 46rem; } /* leesbreedte, vergelijkbaar met A4 met 3 cm marge */
+}
+
+body > header {
+  position: relative;
+  max-width: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--pico-spacing);
+  padding: 0 var(--pico-spacing) 0 0;
+  margin-bottom: calc(var(--firda-logo-breedte) * 0.25);
+}
+/* Jade driehoek achter het logo: (0,0), (0,7055·L, 0), (0, 1,222·L), schuine zijde 60° */
+body > header::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: calc(var(--firda-logo-breedte) * 0.7055);
+  height: calc(var(--firda-logo-breedte) * 1.222);
+  background: var(--firda-driehoek);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  z-index: -1;
+  pointer-events: none;
+}
+/* Logo: eerste <img>, of eerste <a> met een <img>, direct in de header */
+body > header > img:first-child,
+body > header > a:first-child {
+  display: block;
+  flex: 0 0 auto;
+  width: var(--firda-logo-breedte);
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+}
+body > header > a:first-child img,
+body > header > img:first-child {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: var(--firda-logo-filter);
+}
+body > header > nav { flex: 1 1 auto; justify-content: flex-end; }
+body > header > nav ul { flex-wrap: wrap; justify-content: flex-end; }
+nav li :where(a) { font-weight: 500; }
+nav a[aria-current]:not([aria-current=false]) {
+  text-decoration: underline;
+  text-decoration-color: var(--firda-levendig-geel);
+  text-decoration-thickness: 0.2em;
+  text-underline-offset: 0.3em;
+  color: var(--firda-tekst);
+}
+
+body > footer {
+  margin-top: calc(var(--pico-spacing) * 3);
+  padding-top: var(--pico-spacing);
+  padding-bottom: calc(var(--firda-paginanummer-breedte) * 0.6);
+  padding-inline-end: calc(var(--firda-paginanummer-breedte) + var(--pico-spacing));
+  border-top: 2px solid var(--firda-lijn);
+  color: var(--firda-gedempt);
+  font-size: 0.875rem;
+}
+body > footer p { color: inherit; margin-bottom: 0.4rem; }
+/* Driehoek rechtsonder, zoals het paginanummer in Typst (breedte b, hoogte b·√3) */
+body > footer::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--firda-paginanummer-breedte);
+  height: calc(var(--firda-paginanummer-breedte) * 1.7320508);
+  background: var(--firda-paginanummer);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   6. Typografie
+   h1 = titel, h2 = hoofdkop (serif, regular, zowat zwart),
+   h3-h6 = tussenkopjes (Work Sans semibold, leisteen groen)
+   ========================================================================== */
+:where(:root) { font-family: var(--firda-font-tekst); }
+h1, h2 {
+  --pico-font-weight: 400;
+  font-family: var(--firda-font-kop);
+  letter-spacing: 0;
+}
+h1 { --pico-font-size: clamp(2.25rem, 1.7rem + 2.4vw, 3.25rem); --pico-line-height: 1.1; }
+h2 { --pico-font-size: clamp(1.75rem, 1.5rem + 1vw, 2.2rem); --pico-line-height: 1.15; --pico-typography-spacing-top: 2.75rem; }
+h3, h4, h5, h6 { --pico-font-weight: 600; font-family: var(--firda-font-tekst); }
+h3 { --pico-font-size: 1.35rem; --pico-line-height: 1.25; --pico-typography-spacing-top: 2rem; }
+h4 { --pico-font-size: 1.15rem; --pico-line-height: 1.3; --pico-typography-spacing-top: 1.75rem; }
+h5 { --pico-font-size: 1rem; --pico-typography-spacing-top: 1.5rem; }
+h6 { --pico-font-size: 1rem; --pico-typography-spacing-top: 1.5rem; font-style: italic; }
+:is(h1, h2, h3, h4, h5, h6) { text-wrap: balance; }
+h3, h4, h5, h6 { margin-bottom: calc(var(--pico-typography-spacing-vertical) * 0.6); }
+/* Kop direct na een sectiegrens/andere content: ook bovenruimte */
+section > :is(h2, h3):first-child { margin-top: var(--pico-typography-spacing-top); }
+
+/* Ondertitel in een hgroup: Work Sans light (firda-subtitel) */
+hgroup { margin-bottom: calc(var(--pico-typography-spacing-vertical) * 1.5); }
+hgroup > h1 + p,
+hgroup > *:not(:first-child):last-child {
+  --pico-color: var(--firda-tekst);
+  --pico-font-weight: 300;
+  font-weight: 300;
+  font-family: var(--firda-font-tekst);
+  font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+  margin-top: 0.4rem;
+}
+
+b, strong { font-weight: 700; }
+em, i { font-style: italic; }
+small { color: var(--firda-gedempt); }
+
+/* Links: altijd onderstreept (niet alleen kleur), dikker bij hover */
+:where(a:not([role=button])) { text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }
+:where(a:not([role=button])):hover { text-decoration-thickness: 0.14em; }
+
+/* mark: levendig geel met zowat zwart, zoals het gele balkje (7,35:1) */
+mark { background: var(--firda-levendig-geel); color: var(--firda-zowat-zwart); font-weight: 500; padding: 0.05em 0.3em; }
+
+hr { border: 0; border-top: 2px solid var(--firda-lijn); margin: calc(var(--pico-typography-spacing-vertical) * 2) 0; }
+
+ul li { list-style: square; }
+ul li::marker, ol li::marker { color: var(--firda-accent); }
+ol li::marker { font-weight: 600; }
+dt { font-weight: 600; color: var(--firda-accent); }
+dd { margin-inline-start: 1.25rem; margin-bottom: 0.6rem; }
+
+/* ==========================================================================
+   7. Quote (blockquote): firda-quote, serif in leisteen groen met groot “
+   ========================================================================== */
+blockquote {
+  --pico-color: var(--firda-accent);
+  margin: calc(var(--pico-typography-spacing-vertical) * 1.6) 0;
+  padding: 0 0 0 1.25rem;
+  border: 0;
+  border-inline-start: 0;
+  font-family: var(--firda-font-kop);
+  font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.4rem);
+  line-height: 1.3;
+  color: var(--firda-accent);
+}
+blockquote::before {
+  content: "\201C";
+  content: "\201C" / "";
+  display: block;
+  height: 0.5em;
+  margin-bottom: 0.15em;
+  font-family: var(--firda-font-kop);
+  font-size: 2.6em;
+  line-height: 1;
+  color: var(--firda-accent);
+}
+blockquote > p { font-family: inherit; font-size: inherit; color: inherit; margin-bottom: 0.4em; }
+blockquote footer,
+blockquote > cite {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: var(--firda-font-tekst);
+  font-size: 1rem;
+  font-style: normal;
+  color: var(--firda-tekst);
+}
+blockquote footer::before,
+blockquote > cite::before { content: "\2014\20"; }
+blockquote footer cite { font-style: normal; }
+
+/* ==========================================================================
+   8. Callouts (aside). Varianten met data-type; elk type krijgt een
+   tekstlabel, zodat het type niet alleen uit de kleur blijkt.
+   ========================================================================== */
+main aside,
+article aside,
+section aside,
+body > aside {
+  --firda-callout-rand: var(--firda-callout-rand-standaard);
+  display: block;
+  margin: calc(var(--pico-typography-spacing-vertical) * 1.4) 0;
+  padding: 0.9rem 1.15rem;
+  border-inline-start: 0.4rem solid var(--firda-callout-rand);
+  background: var(--firda-callout-bg);
+}
+:is(main, article, section, body) > aside > :last-child,
+main aside > :last-child { margin-bottom: 0; }
+main aside :is(ul, ol) { display: block; padding-inline-start: 1.25rem; }
+main aside li { display: list-item; padding: 0; }
+main aside[data-type]::before {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--firda-label);
+}
+main aside[data-type="info"]::before { content: "Info"; }
+main aside[data-type="tip"] { --firda-callout-rand: var(--firda-morgendauw-blauw); background: var(--firda-callout-tip-bg); }
+main aside[data-type="tip"]::before { content: "Tip"; }
+main aside[data-type="waarschuwing"] { --firda-callout-rand: var(--firda-levendig-geel); background: var(--firda-callout-waarschuwing-bg); }
+main aside[data-type="waarschuwing"]::before { content: "Let op"; }
+main aside[data-type="opdracht"] { --firda-callout-rand: var(--firda-jade-grijsgroen); }
+main aside[data-type="opdracht"]::before { content: "Opdracht"; }
+main aside[data-type="docent"] { --firda-callout-rand: var(--firda-callout-rand-standaard); background: var(--firda-callout-docent-bg); }
+main aside[data-type="docent"]::before { content: "Docent \2013  alleen voor docenten"; }
+/* Eigen label: <aside data-type="tip" data-label="Handig"> */
+main aside[data-type][data-label]::before { content: attr(data-label); }
+
+/* ==========================================================================
+   9. Tekstelementen met data-type
+   ========================================================================== */
+/* Intro (firda-intro): Work Sans semibold, iets groter */
+p[data-type="intro"] { font-weight: 600; font-size: 1.15em; line-height: 1.5; margin-bottom: 1.4em; }
+
+/* Geel balkje (firda-balkje): één schuine zijde van 60°, loopt door tot de rechterrand */
+p[data-type="balkje"] {
+  --firda-balkje-hoogte: calc(1.5em + 1.2em);
+  width: fit-content;
+  max-width: calc(100% + 50vw - 50%);
+  margin: calc(var(--pico-typography-spacing-vertical) * 1.4) calc(50% - 50vw) calc(var(--pico-typography-spacing-vertical) * 1.4) auto;
+  padding: 0.6em calc(50vw - 50% + 0.6em) 0.6em calc(var(--firda-balkje-hoogte) * var(--firda-schuin) + 0.6em);
+  background: var(--firda-levendig-geel);
+  color: var(--firda-zowat-zwart);
+  font-weight: 500;
+  line-height: 1.5;
+  clip-path: polygon(calc(var(--firda-balkje-hoogte) * var(--firda-schuin)) 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Groot getal (firda-getal): <p data-type="getal"><strong>24</strong> leerlevels</p> */
+p[data-type="getal"] { display: inline-block; margin-inline-end: 2.5rem; vertical-align: top; }
+p[data-type="getal"] > strong:first-child {
+  display: block;
+  font-family: var(--firda-font-kop);
+  font-weight: 400;
+  font-size: clamp(3rem, 2.4rem + 3vw, 4.5rem);
+  line-height: 1;
+  color: var(--firda-accent);
+}
+
+/* Genummerde hoofdkoppen (zoals Typst): <main data-nummering> */
+main[data-nummering] { counter-reset: firda-hoofdstuk; }
+main[data-nummering] h2 {
+  counter-increment: firda-hoofdstuk;
+  display: flex;
+  align-items: baseline;
+  gap: 0.4em;
+}
+main[data-nummering] h2::before {
+  content: counter(firda-hoofdstuk);
+  flex: 0 0 auto;
+  font-size: 1.6em;
+  line-height: 1;
+  color: var(--firda-accent);
+}
+
+/* Koppen met een eigen nummer (zoals Typst): <h2><span class="firda-nr">1</span>Doel</h2>,
+   <h3><span class="firda-nr">1.1</span>...</h3>. Op een breed scherm hangt het nummer in de
+   linkermarge, rechts uitgelijnd tegen de tekstkolom; de koptekst lijnt uit met de lopende
+   tekst. h2: groot nummer in de accentkleur; h3-h6: kleur en font van de kop.
+   Smal scherm (geen ruimte in de marge): het nummer staat gewoon voor de kop. */
+:is(h2, h3, h4, h5, h6) > .firda-nr {
+  margin-right: 0.4em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+h2 > .firda-nr {
+  font-size: 1.6em;
+  line-height: 1;
+  color: var(--firda-accent);
+}
+@media (min-width: 64rem) {
+  :is(h2, h3, h4, h5, h6) > .firda-nr {
+    /* Breedte 0 en uitlijning rechts: het nummer steekt links de marge in en
+       blijft op de basislijn van de kop. */
+    display: inline-flex;
+    justify-content: flex-end;
+    width: 0;
+    margin-right: 0;
+    position: relative;
+    left: -0.4em;
+  }
+}
+
+/* ==========================================================================
+   10. Tabellen: kopregel jade grijsgroen, eerste kolom (th) lichter, zebra
+   (template.typ, regels 248-255)
+   ========================================================================== */
+figure:has(> table) { overflow-x: auto; }
+table { font-variant-numeric: tabular-nums; }
+th, td { padding: 0.6em 0.75em; border-bottom: 0; vertical-align: top; }
+thead th, thead td {
+  background: var(--firda-tabel-kop);
+  color: var(--firda-tabel-kop-tekst);
+  font-weight: 700;
+  border-bottom: 0;
+}
+tbody tr:nth-child(even) > td { background: var(--firda-tabel-zebra); }
+tbody th { background: var(--firda-tabel-kolom); font-weight: 700; }
+@media (max-width: 575.98px) { th, td { padding: 0.5em 0.5em; } }
+tfoot th, tfoot td { border-top: 2px solid var(--firda-tabel-kop); font-weight: 600; }
+caption {
+  caption-side: top;
+  text-align: start;
+  padding-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--firda-accent);
+}
+
+/* ==========================================================================
+   11. Figuren, code, details, formulieren
+   ========================================================================== */
+figure { margin: calc(var(--pico-typography-spacing-vertical) * 1.4) 0; }
+figure img, figure svg, figure video { display: block; max-width: 100%; height: auto; }
+figure figcaption {
+  padding: 0.5rem 0 0;
+  font-size: 0.875rem;
+  color: var(--firda-gedempt);
+  border-top: 2px solid var(--firda-lijn);
+  margin-top: 0.5rem;
+}
+figure:has(> table) figcaption { border-top: 0; }
+img { max-width: 100%; height: auto; }
+
+code, kbd, samp { padding: 0.12em 0.35em; font-size: 0.875em; }
+pre {
+  padding: 0;
+  border-inline-start: 0.25rem solid var(--firda-accent);
+  font-size: 0.875rem;
+}
+pre > code, pre > samp { padding: 0.9rem 1rem; font-size: 1em; }
+
+details {
+  border-bottom: 2px solid var(--firda-lijn);
+  padding-bottom: 0.6rem;
+}
+details summary {
+  padding: 0.4rem 0;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--firda-accent);
+}
+details summary::after { background-image: var(--firda-chevron); }
+details[open] > summary { margin-bottom: 0.5rem; }
+
+label { font-weight: 500; }
+button, [type=submit], [type=button], [type=reset] { font-weight: 600; }
+fieldset legend { font-weight: 600; color: var(--firda-accent); }
+input:not([type=checkbox], [type=radio], [type=range]), select, textarea { border-width: 1px; }
+
+/* ==========================================================================
+   12. Toegankelijkheid: duidelijke focus, minder beweging
+   ========================================================================== */
+:focus-visible {
+  outline: var(--firda-focus-breedte) solid var(--firda-focus);
+  outline-offset: 2px;
+}
+:where(a:not([role=button])):focus-visible,
+[role=link]:focus-visible {
+  outline: var(--firda-focus-breedte) solid var(--firda-focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+:is(button, [type=submit], [type=button], [type=reset], [role=button]):focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: var(--firda-focus-breedte) solid var(--firda-focus);
+  outline-offset: 2px;
+}
+details summary:focus-visible:not([role]) { outline: var(--firda-focus-breedte) solid var(--firda-focus); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   13. Print: zelfde huisstijl, zonder navigatie
+   ========================================================================== */
+@media print {
+  body > header > nav { display: none; }
+  :root { --pico-font-size: 11pt; }
+  body > main, body > footer { max-width: none; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; color: var(--firda-gedempt); }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

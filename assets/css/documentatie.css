@@ -1,0 +1,106 @@
+/*
+ * Opbouw van een documentatiewebsite, naast basis.css en firda.css.
+ * Geen kleuren en geen lettertypen: die komen uit firda.css.
+ * De leesbreedte 46rem is dezelfde maat als body > main in firda.css.
+ * Hier zit main in de zijbalk-rij, dus die regel geldt daar niet.
+ */
+
+body > .docs {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+}
+
+body > .docs > nav {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: var(--pico-spacing);
+}
+
+body > .docs > nav > p:first-child {
+  font-family: var(--firda-font-kop);
+  font-size: 1.35rem;
+  line-height: 1.2;
+  margin: 0 0 var(--pico-spacing);
+}
+
+body > .docs > nav ul {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body > .docs > nav li {
+  display: block;
+  list-style: none;
+  margin: 0 0 0.35rem;
+  padding: 0;
+}
+
+body > .docs > nav li :where(a) {
+  display: inline;
+  margin: 0;
+  padding: 0;
+}
+
+body > .docs > nav > p:first-child + ul + p {
+  margin-top: var(--pico-spacing);
+  margin-bottom: 0;
+}
+
+body > .docs > main {
+  min-width: 0;
+  padding: 0 var(--pico-spacing) calc(var(--pico-spacing) * 2);
+}
+
+main p.bijschrift {
+  font-size: 0.875rem;
+  color: var(--firda-gedempt);
+  border-top: 2px solid var(--firda-lijn);
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  body > .docs {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  body > .docs > nav {
+    position: sticky;
+    top: 0;
+    flex: 0 0 16rem;
+    width: 16rem;
+    max-height: 100vh;
+    overflow: auto;
+    border-inline-end: 2px solid var(--firda-lijn);
+  }
+
+  body > .docs > main {
+    flex: 1 1 auto;
+    max-width: 46rem;
+  }
+}
+
+@media print {
+  body > .docs {
+    display: block;
+  }
+
+  body > .docs > nav {
+    display: none;
+  }
+
+  body > .docs > main {
+    max-width: none;
+    padding: 0;
+  }
+}

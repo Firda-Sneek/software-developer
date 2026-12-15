@@ -9,12 +9,13 @@ Het staat bewust niet op de studentensite: het ligt buiten `src/` en staat niet 
 | Map of bestand | Wat |
 | --- | --- |
 | `src/site.typ` | De paginalijst. Elke pagina krijgt een `plaats`-aanroep. Met de hand, zoals een inhoudsopgave. |
-| `src/sjabloon.typ` | Opmaak voor HTML en PDF, en de navigatie bovenaan elke HTML-pagina. |
+| `src/sjabloon.typ` | Opmaak voor HTML en PDF, en de navigatie in de zijbalk. |
 | `src/` | De pagina's, in Typst. |
 | `site.toml` | Titel, taal, auteurs en beschrijving. Typst leest dit bestand zelf. |
 | `voorbeelden/` | De voorbeeldcode. Een pagina leest een bestand met `raw(read(...))`. Niet gecompileerd of gerund. |
-| `assets/` | CSS, lettertypen, logo en foto's. |
-| `scripts/` | Alleen `git-hooks.rs`. |
+| `assets/` | CSS (basis, Firda, documentatie), lettertypen, logo en foto's. |
+| `scripts/` | `git-hooks.rs` en `vendor-releases.rs` (die laatste ongewijzigd overnemen). |
+| `vendor/` | Gekopieerde release van firda-template. Niet committen. |
 | `docs/docent/` | Dit document. Niet op de site. |
 | `.agents/skills/` | De repo-skill voor agents. |
 | `.githooks/` | De hooks (`pre-commit` en `commit-msg`). Aanzetten: `mise run hooks`. |
@@ -23,7 +24,7 @@ Het staat bewust niet op de studentensite: het ligt buiten `src/` en staat niet 
 ## 2. Hoe we werken
 
 - Werk op een branch en open een PR. De review door het team Docenten is verplicht (CODEOWNERS).
-- Een branch heet naar zijn issue: `<issuenummer>-korte-omschrijving`, bijvoorbeeld `24-issue-branches`. Maak hem met `gh issue develop <n> --checkout`.
+- Een branch heet naar zijn issue: `<issuenummer>-korte-omschrijving`, bijvoorbeeld `24-issue-branches`. Maak hem met `gh issue develop <n> --checkout`. Een PR die op een nog open PR verder bouwt, vertakt van die branch en krijgt die branch als base (`gh pr create --base <branch>`). `gh issue develop` vertakt van `main` en is daar dus niet de juiste stap.
 - Commits: Nederlandse tekst, `Refs #n` (nooit `Closes` of `Fixes`) en `Signed-off-by` (`git commit -s`).
 - In de PR-beschrijving staat `Closes #n`. GitHub sluit het issue dan zodra de PR in `main` is gemerged.
 - Lokaal controleren de git-hooks (na `mise run hooks`) de branchnaam en het commitbericht. Direct committen op `main` wordt geweigerd. Merge-commits en `fixup!`/`squash!` slaat de commit-msg hook over.
@@ -35,7 +36,13 @@ Het staat bewust niet op de studentensite: het ligt buiten `src/` en staat niet 
 
 ## 3. Site en PDF uit dezelfde tekst
 
-Typst compileert `src/site.typ` als bundle (`--format bundle --features bundle,html`). Per pagina schrijft dat een `.html` en een `.pdf` naar `out/`. De tekst staat één keer in het paginabestand. `src/sjabloon.typ` kiest de opmaak: HTML met de Firda-CSS, PDF op A4 met Libertinus (het lettertype dat Typst zelf meeneemt).
+Typst compileert `src/site.typ` als bundle (`--format bundle --features bundle,html`). Per pagina schrijft dat een `.html` en een `.pdf` naar `out/`. De tekst staat één keer in het paginabestand. `src/sjabloon.typ` kiest de opmaak.
+
+De HTML heeft drie lagen, in deze volgorde: `css/basis.css`, `css/firda.css` (de algemene Firda-CSS: kleuren, lettertypen, semantische elementen) en `css/documentatie.css` (alleen de opbouw van een documentatiewebsite, een zijbalk naast de inhoud). De documentatielaag zet geen kleuren of lettertypen. De header houdt het Firda-logo met de jade driehoek; de paginalijst staat in `nav > ul > li`, met `aria-current` op de huidige pagina. Geen `<main data-nummering>`: de HTML-tak gebruikt het template niet, en een nummering erbovenop zou dubbele nummers geven.
+
+De PDF gebruikt `@local/firda-template` 0.4.2, alleen in de PDF-tak. `pagebreak-h1` staat uit en de koppen zijn niet genummerd, omdat een sitepagina geen leshoofdstuk is. Het logo en de paginanummer-driehoek komen uit het template. Work Sans komt uit de release (`--font-path`). Koppen vallen terug op Libertinus, hetzelfde als de website. Zet `firda-systeemfonts` niet standaard aan: op Windows wordt de kop dan Constantia en wijkt de PDF af van de site. Larken zet je zelf aan met `FIRDA_FONT_PATH` en `FIRDA_LARKEN=1`.
+
+`mise install` haalt firda-template 0.4.2 op als GitHub-release en `scripts/vendor-releases.rs` zet die in `vendor/typst/local/firda-template/0.4.2/`. De versie in dat pad en in de import moet dezelfde zijn als in `mise.toml`. De CSS is een kopie uit template.firda-css (commit `baa7d912a2edce3b14edc6b8ddd052eb7278a3e8`), omdat release 0.1.0 geen bestanden heeft. Een pin via mise hoort bij issue #45, niet hier.
 
 HTML- en bundle-export zijn experimenteel. Typst waarschuwt daar zelf voor. We blijven op Typst 0.15.1. Geen tweede generator ernaast.
 

@@ -1,6 +1,9 @@
 # Bouw
 out/
 
+# Gekopieerde releases (mise postinstall: scripts/vendor-releases.rs)
+/vendor/
+
 # Editor / OS
 .idea/
 *.iml

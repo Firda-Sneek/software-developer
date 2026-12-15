@@ -4,17 +4,29 @@ typst = "0.15.1"
 tinymist = "0.15.12"
 rust = "1.94"
 "github:fornwall/rust-script" = "0.36.0"
+# Exacte release. De mapnaam 0.4.2 in het font-pad moet dezelfde versie blijven.
+"github:Firda-Sneek/template.firda-typst" = { version = "0.4.2", asset_pattern = "firda-template-typst-*.tar.gz" }
+
+[hooks]
+postinstall = "rust-script scripts/vendor-releases.rs"
 
 [env]
 TYPST_FEATURES = "bundle,html"
+TYPST_PACKAGE_PATH = "{{config_root}}/vendor/typst"
+
+[vars]
+# Work Sans uit de release. Geen firda-systeemfonts op Windows: Constantia zou de
+# PDF-koppen anders maken dan de website, die Libertinus gebruikt (firda.css).
+# Larken: FIRDA_FONT_PATH en FIRDA_LARKEN=1. Zie template.firda-typst/docs/huisstijl.md.
+fonts = '''--font-path "{{config_root}}/vendor/typst/local/firda-template/0.4.2/assets/fonts"{% if get_env(name="FIRDA_FONT_PATH", default="") != "" %} --font-path "{{ get_env(name="FIRDA_FONT_PATH", default="") }}"{% endif %}{% if get_env(name="FIRDA_LARKEN", default="") == "1" %} --input firda-larken=true{% endif %}{% if get_env(name="FIRDA_SYSTEEMFONTS", default="") == "1" %} --input firda-systeemfonts=true{% endif %}'''
 
 [tasks.bouw]
 description = "Bouw de statische site en de PDF's naar out/"
-run = "typst compile --root . --features bundle,html --format bundle --input bundel=1 src/site.typ out"
+run = "typst compile {{vars.fonts}} --root . --features bundle,html --format bundle --input bundel=1 src/site.typ out"
 
 [tasks.bekijk]
 description = "Bouw de site en toon hem lokaal, met live reload"
-run = "typst watch --root . --features bundle,html --format bundle --input bundel=1 src/site.typ out --open"
+run = "typst watch {{vars.fonts}} --root . --features bundle,html --format bundle --input bundel=1 src/site.typ out --open"
 
 [tasks.hooks]
 description = "Zet de git-hooks aan (git config core.hooksPath .githooks)"

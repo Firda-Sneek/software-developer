@@ -8,7 +8,7 @@ De site staat op <https://firda-sneek.github.io/software-developer/>. GitHub Pag
 
 ## Commando's
 
-Installeer tools met `mise install` (Typst 0.15.1, Tinymist, Rust en rust-script). Zet daarna eenmalig de pre-commit hook aan met `mise run hooks`.
+Installeer tools met `mise install` (Typst 0.15.1, Tinymist, Rust, rust-script en firda-template 0.4.2). De postinstall-hook kopieert de template-release naar `vendor/`. Daarvoor is een `gh`-login nodig die de privé-repo `Firda-Sneek/template.firda-typst` mag lezen. Zet daarna eenmalig de pre-commit hook aan met `mise run hooks`.
 
 | Task | Wat het doet |
 | --- | --- |
@@ -20,23 +20,24 @@ Installeer tools met `mise install` (Typst 0.15.1, Tinymist, Rust en rust-script
 
 CI (`.github/workflows/bouw.yml`) draait `mise run test-scripts` en `mise run bouw` en uploadt `out/` als Pages-artifact. De deploy-job draait alleen bij een push of handmatige run op `main`; op pull requests wordt hij overgeslagen. Verander de deploy-voorwaarde of de Pages-instellingen niet zonder ok van Sven.
 
-Hulpscripts: alleen waar Typst of mise het niet zelf kan, en dan als `rust-script`-bestand (`.rs`, afhankelijkheden in het `cargo`-blok in de doc-comment). Geen Python, geen Go, geen `.sh` of `.ps1`. Blijf zo dicht mogelijk bij gewone Typst. Het enige script is `scripts/git-hooks.rs` (branchnaam en commitbericht).
+Hulpscripts: alleen waar Typst of mise het niet zelf kan, en dan als `rust-script`-bestand (`.rs`, afhankelijkheden in het `cargo`-blok in de doc-comment). Geen Python, geen Go, geen `.sh` of `.ps1`. Blijf zo dicht mogelijk bij gewone Typst. `scripts/git-hooks.rs` controleert de branchnaam en het commitbericht. `scripts/vendor-releases.rs` is de ongewijzigde kopie uit Firda-Sneek/.github (via curriculum.jaarplanning) en zet releases in `vendor/`. Pas dat bestand niet aan.
 
 De pre-commit hook weigert een commit op `main` of op een branch die niet `<issuenummer>-korte-omschrijving` heet. `.githooks/commit-msg` eist `Refs #n` en `Signed-off-by` in het commitbericht (merge-commits en `fixup!`/`squash!` slaat hij over). `Closes #n` staat in de PR-beschrijving en wordt alleen in CI gecontroleerd. Omzeil de hooks niet met `--no-verify`.
 
 ## Structuur
 
 - `src/site.typ`: bron van de paginalijst, met de hand. Een nieuwe pagina hoort daar, via `plaats`.
-- `src/sjabloon.typ`: de pagina-opmaak voor HTML en PDF, en de navigatie.
+- `src/sjabloon.typ`: de pagina-opmaak voor HTML en PDF, en de navigatie. HTML laadt drie stylesheets. PDF gebruikt `firda-template`, alleen op de PDF-tak.
 - `src/`: de pagina's. Een pagina exporteert `titel` en `inhoud` en roept `toon` aan, zodat Tinymist haar los kan previewen.
 - `site.toml`: titel, taal, auteurs en beschrijving. Verder geen config.
-- `assets/`: CSS, lettertypen, logo en foto's, met herkomst en licentie in `assets/README.md`.
+- `assets/`: CSS, lettertypen, logo en foto's, met herkomst en licentie in `assets/README.md`. `css/basis.css` en `css/firda.css` zijn de algemene Firda-CSS. `css/documentatie.css` is alleen de documentatie-opbouw.
 - `voorbeelden/`: voorbeeldprojecten (o.a. Kotlin). Alle code die in een pagina komt staat hier, nooit inline in Typst. Een pagina haalt een bestand op met `raw(read(...), lang: "…", block: true)`.
 - `docs/docent/werkwijze.md`: de werkwijze voor Sven. Enige bron; niet op de site.
 - `.agents/skills/software-developer/SKILL.md`: stappenplannen voor terugkerend werk. Lees die voordat je aan lessen, voorbeeldcode of de build werkt.
 - `.githooks/`: de hooks (`pre-commit` en `commit-msg`). Eenmalig aanzetten met `mise run hooks`.
 - `.vscode/settings.json`: Typst-root en de features `html,bundle` voor Tinymist. Geen vast entrypoint: elk paginabestand previewt op zichzelf.
 - `out/`: build-output, niet committen.
+- `vendor/`: gekopieerde release van firda-template, niet committen. De mapnaam `0.4.2` in het font-pad moet gelijk blijven aan de versie in `mise.toml`.
 
 Docentmateriaal hoort in de privé-repo [software-developer.docent](https://github.com/Firda-Sneek/software-developer.docent). Link vanuit deze publieke site niet naar die repo.
 
