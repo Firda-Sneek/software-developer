@@ -30,7 +30,7 @@ jobs:
       - name: Unittests van de git-hooks
         run: mise run test-scripts
 
-      - name: Bouw site en PDF's
+      - name: Bouw site en PDF
         run: mise run bouw
 
       - name: Upload Pages-artifact (alleen out/)

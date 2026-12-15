@@ -2,7 +2,7 @@
 
 Korte instructie voor AI-codeeragents in deze repository.
 
-Openbare studentensite van de opleiding Software Development (Firda Sneek): lessen, opdrachten, projectdocumentatie en voorbeeldcode. Gebouwd met Typst. Tinymist is de taalserver in de editor, niet de bouwer. De site en de PDF's komen uit één `typst compile`.
+Openbare studentensite van de opleiding Software Development (Firda Sneek): lessen, opdrachten, projectdocumentatie en voorbeeldcode. Gebouwd met Typst. Tinymist is de taalserver in de editor, niet de bouwer. `mise run bouw` compileert de HTML-bundle en, apart, één PDF van de hele site.
 
 De site staat op <https://firda-sneek.github.io/software-developer/>. GitHub Pages staat aan (bron: GitHub Actions) en deployt alleen vanaf `main`.
 
@@ -12,7 +12,7 @@ Installeer tools met `mise install` (Typst 0.15.1, Tinymist, Rust, rust-script e
 
 | Task | Wat het doet |
 | --- | --- |
-| `mise run bouw` | Bouwt de site en de PDF's naar `out/` |
+| `mise run bouw` | Bouwt de site en `out/software-developer.pdf`, en daarna de zoekindex |
 | `mise run bekijk` | Zelfde bouw, en een lokale server met live reload (poort 3000–3005) |
 | `mise run test-scripts` | Draait de unittests van `scripts/git-hooks.rs` |
 | `mise run hooks` | Zet de git-hooks aan (`git config core.hooksPath .githooks`) |
@@ -20,14 +20,15 @@ Installeer tools met `mise install` (Typst 0.15.1, Tinymist, Rust, rust-script e
 
 CI (`.github/workflows/bouw.yml`) draait `mise run test-scripts` en `mise run bouw` en uploadt `out/` als Pages-artifact. De deploy-job draait alleen bij een push of handmatige run op `main`; op pull requests wordt hij overgeslagen. Verander de deploy-voorwaarde of de Pages-instellingen niet zonder ok van Sven.
 
-Hulpscripts: alleen waar Typst of mise het niet zelf kan, en dan als `rust-script`-bestand (`.rs`, afhankelijkheden in het `cargo`-blok in de doc-comment). Geen Python, geen Go, geen `.sh` of `.ps1`. Blijf zo dicht mogelijk bij gewone Typst. `scripts/git-hooks.rs` controleert de branchnaam en het commitbericht. `scripts/vendor-releases.rs` is de ongewijzigde kopie uit Firda-Sneek/.github (via curriculum.jaarplanning) en zet releases in `vendor/`. Pas dat bestand niet aan.
+Hulpscripts: alleen waar Typst of mise het niet zelf kan, en dan als `rust-script`-bestand (`.rs`, afhankelijkheden in het `cargo`-blok in de doc-comment). Geen Python, geen Go, geen `.sh` of `.ps1`. Blijf zo dicht mogelijk bij gewone Typst. `scripts/git-hooks.rs` controleert de branchnaam en het commitbericht. `scripts/zoekindex.rs` leest de gebouwde HTML en schrijft `out/zoekindex.json`. `scripts/vendor-releases.rs` is de ongewijzigde kopie uit Firda-Sneek/.github (via curriculum.jaarplanning) en zet releases in `vendor/`. Pas dat bestand niet aan.
 
 De pre-commit hook weigert een commit op `main` of op een branch die niet `<issuenummer>-korte-omschrijving` heet. `.githooks/commit-msg` eist `Refs #n` en `Signed-off-by` in het commitbericht (merge-commits en `fixup!`/`squash!` slaat hij over). `Closes #n` staat in de PR-beschrijving en wordt alleen in CI gecontroleerd. Omzeil de hooks niet met `--no-verify`.
 
 ## Structuur
 
-- `src/site.typ`: bron van de paginalijst, met de hand. Een nieuwe pagina hoort daar, via `plaats`.
-- `src/sjabloon.typ`: de pagina-opmaak voor HTML en PDF, en de navigatie. HTML laadt drie stylesheets. PDF gebruikt `firda-template`, alleen op de PDF-tak.
+- `src/site.typ`: bron van de paginalijst, met de hand. Een nieuwe pagina hoort daar, via `plaats` (alleen HTML).
+- `src/boek.typ`: dezelfde pagina's, zonder de 404, als één PDF. De volgorde volgt de zijbalk.
+- `src/sjabloon.typ`: de pagina-opmaak voor HTML, de inhoudsopgave in de zijbalk, en de losse PDF-preview voor Tinymist. HTML laadt drie stylesheets. `firda-template` geldt alleen op een PDF-tak.
 - `src/`: de pagina's. Een pagina exporteert `titel` en `inhoud` en roept `toon` aan, zodat Tinymist haar los kan previewen.
 - `site.toml`: titel, taal, auteurs en beschrijving. Verder geen config.
 - `assets/`: CSS, lettertypen, logo en foto's, met herkomst en licentie in `assets/README.md`. `css/basis.css` en `css/firda.css` zijn de algemene Firda-CSS. `css/documentatie.css` is alleen de documentatie-opbouw.
