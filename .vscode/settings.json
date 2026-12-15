@@ -1,0 +1,5 @@
+{
+  "tinymist.rootPath": "${workspaceFolder}",
+  "tinymist.exportPdf": "never",
+  "tinymist.typstExtraArgs": ["--features=html,bundle"]
+}

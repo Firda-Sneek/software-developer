@@ -10,15 +10,18 @@ Je hebt [mise](https://mise.jdx.dev) nodig. Daarna:
 
     mise install
     mise run hooks
-    mise run build
+    mise run bouw
 
-De gebouwde site staat in `book/`. `mise run hooks` zet de git-hooks aan: die controleren de branchnaam, het commitbericht (`Refs #n` en `Signed-off-by`) en de code-verwijzingen (regions). `mise run setup` zet die hooks ook aan en installeert de npm-pakketten voor Slidev. Node komt uit mise (zelfde versie als CI), dus nvm of een globale Node is niet nodig.
+`mise run bouw` schrijft de statische site en de PDF's naar `out/`. Elke pagina is een HTML-bestand en een PDF met dezelfde tekst. `mise run hooks` zet de git-hooks aan: die controleren de branchnaam en het commitbericht (`Refs #n` en `Signed-off-by`).
 
-Een deck live bekijken terwijl je het schrijft:
+De site live bekijken terwijl je schrijft:
 
-    mise run slides                              # slides/voorbeeld/dummy.md
-    mise run slides slides/<reeks>/<deck>.md
+    mise run bekijk
 
-De dev-server draait op <http://localhost:3030/>; stoppen met Ctrl+C. Hoe we in deze repo werken staat in [docs/docent/werkwijze.md](docs/docent/werkwijze.md).
+Typst start dan een lokale server op de eerste vrije poort in 3000–3005 en herlaadt bij een wijziging. Stoppen met Ctrl+C.
 
-De workflow bouwt de site en de voorbeelden bij elke pull request en push. Alleen een push naar `main` (of een handmatige run daarop) deployt naar GitHub Pages (bron: GitHub Actions).
+Een losse pagina preview je in de editor met [Tinymist](https://myriad-dreamin.github.io/tinymist/). Het programma komt uit mise. De aanbevolen extensie staat in `.vscode/extensions.json`; `.vscode/settings.json` zet de repowortel als Typst-root en zet de HTML- en bundle-features aan. Hoe we in deze repo werken staat in [docs/docent/werkwijze.md](docs/docent/werkwijze.md).
+
+HTML- en bundle-export van Typst zijn experimenteel. Deze repo pint Typst op 0.15.1, dezelfde versie als de andere Firda-repo's.
+
+De workflow bouwt de site bij elke pull request en push. Alleen een push naar `main` (of een handmatige run daarop) deployt naar GitHub Pages (bron: GitHub Actions).

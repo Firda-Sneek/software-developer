@@ -18,25 +18,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Installeer mise-tools (java, gradle, mdBook 0.5.4, rust, rust-script, node)
+      - name: Installeer mise-tools (typst, tinymist, rust, rust-script)
         uses: jdx/mise-action@v5
         with:
           install: true
           cache: true
 
-      - name: Installeer npm-pakketten (Node via mise)
-        run: mise run npm-install
-
-      - name: Unittests van de rust-scripts
+      - name: Unittests van de git-hooks
         run: mise run test-scripts
 
-      - name: Include-check, mdBook, QR en decks
-        run: mise run build
+      - name: Bouw site en PDF's
+        run: mise run bouw
 
-      - name: Upload Pages-artifact (alleen book/)
+      - name: Upload Pages-artifact (alleen out/)
         uses: actions/upload-pages-artifact@v5
         with:
-          path: book
+          path: out
 
   # Deploy naar GitHub Pages (bron: GitHub Actions), alleen bij een push of handmatige run op main.
   # Op pull requests wordt de site wel gebouwd, maar niet gedeployd; de environment

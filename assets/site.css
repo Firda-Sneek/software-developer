@@ -1,0 +1,106 @@
+/* Firda-tokens, zelfde kleuren en lettertypen als de oude firda.css.
+   De regels zelf zijn voor de semantische HTML die Typst exporteert. */
+
+@font-face { font-family: "Work Sans"; font-style: normal; font-weight: 300; font-display: swap; src: url("fonts/WorkSans-Light.woff2") format("woff2"); }
+@font-face { font-family: "Work Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/WorkSans-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Work Sans"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/WorkSans-Italic.woff2") format("woff2"); }
+@font-face { font-family: "Work Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/WorkSans-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Work Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/WorkSans-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Work Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/WorkSans-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Work Sans"; font-style: italic; font-weight: 700; font-display: swap; src: url("fonts/WorkSans-BoldItalic.woff2") format("woff2"); }
+@font-face { font-family: "Libertinus Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/LibertinusSerif-Regular.woff2") format("woff2"); }
+
+:root {
+  --leisteen: #3a5757;
+  --geel: #ffcd00;
+  --jade: #bccec2;
+  --papier: #ffffff;
+  --zacht: #f2f5f3;
+  --inkt: #3c3c3c;
+  --kop: "Libertinus Serif", Constantia, Georgia, "Times New Roman", serif;
+  --tekst: "Work Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--tekst);
+  color: var(--inkt);
+  background: var(--papier);
+  line-height: 1.55;
+}
+
+header, main {
+  width: min(44rem, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+header {
+  padding-block: 1.2rem 0.8rem;
+  border-bottom: 2px solid var(--geel);
+}
+
+header img { width: 7.2rem; height: auto; }
+
+.merk { margin: 0.4rem 0 0; font-weight: 600; }
+
+nav { display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; margin-top: 0.7rem; }
+
+nav a[aria-current="page"] {
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--geel);
+}
+
+.pdf { margin: 0.8rem 0 0; }
+
+main { padding-block: 1.2rem 3rem; }
+
+h1, h2 { font-family: var(--kop); font-weight: 400; line-height: 1.25; }
+
+h3, h4, h5, h6 { font-weight: 600; color: var(--leisteen); }
+
+a { color: var(--leisteen); }
+
+pre {
+  overflow: auto;
+  padding: 0.8rem 1rem;
+  background: var(--zacht);
+  border-left: 3px solid var(--leisteen);
+}
+
+code { font-family: ui-monospace, "Cascadia Code", "Source Code Pro", monospace; }
+
+table { border-collapse: collapse; width: 100%; margin-block: 1rem; }
+
+th, td {
+  border: 1px solid var(--jade);
+  padding: 0.35rem 0.55rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+th { background: var(--jade); }
+
+img { max-width: 100%; height: auto; }
+
+.bijschrift { font-style: italic; }
+
+.noot {
+  margin: 1rem 0;
+  padding: 0.2rem 0 0.2rem 1rem;
+  border-left: 3px solid var(--leisteen);
+  background: var(--zacht);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --papier: #1b2626;
+    --inkt: #f2f5f3;
+    --zacht: #243232;
+    --jade: #3a5757;
+    --leisteen: #d3e0da;
+    color-scheme: dark;
+  }
+}

@@ -1,5 +1,4 @@
 #!/bin/sh
-# Blokkeert een commit op main, op een branch die niet naar een issue heet,
-# of als een region-verwijzing kapot is. Aanzetten: mise run hooks
-mise exec -- rust-script scripts/git-hooks.rs pre-commit || exit 1
-exec mise run check-includes
+# Blokkeert een commit op main of op een branch die niet naar een issue heet.
+# Aanzetten: mise run hooks
+exec mise exec -- rust-script scripts/git-hooks.rs pre-commit
